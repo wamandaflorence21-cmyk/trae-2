@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entrepreneur DNA · Discover Your Founder Archetype</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+
+<template id="__bundler_thumbnail">
+<svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="800" fill="#080808"/>
+  <text x="600" y="320" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="160" fill="none" stroke="#C8A96A" stroke-width="1" opacity="0.3">DNA</text>
+  <circle cx="600" cy="420" r="90" fill="none" stroke="#C8A96A" stroke-width="1.5" opacity="0.5"/>
+  <circle cx="600" cy="420" r="60" fill="none" stroke="#C8A96A" stroke-width="1" opacity="0.3"/>
+  <circle cx="600" cy="420" r="30" fill="rgba(200,169,106,0.15)"/>
+  <text x="600" y="430" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#C8A96A" letter-spacing="2">🧬</text>
+  <text x="600" y="590" text-anchor="middle" font-family="Georgia,serif" font-size="18" fill="#C8A96A" letter-spacing="8" opacity="0.7">ENTREPRENEUR DNA</text>
+</svg>
+</template>
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080808;--bg2:#0F0F0F;--bg3:#161616;--bg4:#1E1E1E;
+  --gold:#C8A96A;--gold-l:#DBC48A;--gold-d:#8C6E38;
+  --white:#FFFFFF;--muted:rgba(255,255,255,0.55);--dim:rgba(255,255,255,0.22);
+  --border:rgba(255,255,255,0.07);--border-g:rgba(200,169,106,0.25);
+  --head:'Montserrat',system-ui,sans-serif;--body:'Poppins',system-ui,sans-serif;
+  --r:14px;--r-lg:20px;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--bg);color:var(--white);-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
+
+/* PAGE ROUTER */
+.page{display:none}
+.page.active{display:block}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(1.5rem,5vw,4rem);height:64px;background:rgba(8,8,8,0.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:var(--head);font-weight:800;font-size:15px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.nav-logo span{color:var(--gold)}
+.nav-right{display:flex;align-items:center;gap:1.5rem}
+.nav-link{font-family:var(--body);font-size:14px;font-weight:500;color:var(--muted);cursor:pointer;transition:color .2s;background:none;border:none}
+.nav-link:hover{color:var(--white)}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--head);font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:12px 28px;border:none;cursor:pointer;transition:all .2s;white-space:nowrap;text-decoration:none}
+.btn-gold{background:var(--gold);color:#080808}
+.btn-gold:hover{background:var(--gold-l);transform:translateY(-1px)}
+.btn-outline{background:transparent;color:var(--white);border:1.5px solid var(--border-g)}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.btn-lg{padding:16px 40px;font-size:15px}
+.eyebrow{font-family:var(--body);font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+
+/* ── LANDING ──────────────────────────────────────────────── */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px clamp(1.5rem,5vw,5rem) 5rem;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 100% 80% at 50% -10%,rgba(200,169,106,.10),transparent 65%);pointer-events:none}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 30%,transparent 100%);pointer-events:none}
+.hero-kicker{font-family:var(--body);font-size:11px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;display:flex;align-items:center;gap:.75rem;justify-content:center}
+.hero-kicker::before,.hero-kicker::after{content:'';width:30px;height:1px;background:var(--gold);opacity:.5}
+.hero-h1{font-family:var(--head);font-weight:900;font-size:clamp(3rem,9vw,7rem);line-height:.92;letter-spacing:-.04em;margin-bottom:1.5rem;max-width:820px}
+.hero-h1 em{font-style:italic;color:var(--gold)}
+.hero-sub{font-size:clamp(1rem,1.8vw,1.2rem);line-height:1.7;color:var(--muted);max-width:520px;margin:0 auto 2.5rem}
+.hero-cta-row{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-bottom:3rem}
+.hero-stats{display:flex;gap:2.5rem;flex-wrap:wrap;justify-content:center}
+.stat-item{text-align:center}
+.stat-num{font-family:var(--head);font-weight:900;font-size:2rem;color:var(--gold);letter-spacing:-.03em;line-height:1}
+.stat-label{font-size:11px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase;margin-top:.25rem}
+.stat-div{width:1px;background:var(--border);height:40px;align-self:center}
+
+.lp-section{padding:clamp(4rem,10vw,7rem) clamp(1.5rem,5vw,5rem);max-width:1200px;margin:0 auto}
+.lp-head{text-align:center;margin-bottom:3.5rem}
+.lp-title{font-family:var(--head);font-weight:900;font-size:clamp(2rem,5vw,3.5rem);letter-spacing:-.035em;line-height:1;margin-bottom:1rem}
+.lp-sub{font-size:16px;color:var(--muted);max-width:500px;margin:0 auto}
+.lp-divider{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5px;background:var(--border);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden}
+.step-card{background:var(--bg);padding:2rem 1.5rem;position:relative}
+.step-num{font-family:var(--head);font-weight:900;font-size:3rem;color:rgba(200,169,106,.12);letter-spacing:-.05em;line-height:1;margin-bottom:1rem}
+.step-icon{font-size:28px;margin-bottom:.75rem}
+.step-title{font-family:var(--head);font-weight:800;font-size:1rem;letter-spacing:-.01em;margin-bottom:.5rem}
+.step-desc{font-size:13px;color:var(--muted);line-height:1.6}
+
+.dims-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5px;background:var(--border);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden}
+.dim-card{background:var(--bg2);padding:2rem;display:flex;gap:1.5rem;align-items:flex-start}
+.dim-icon{width:52px;height:52px;flex-shrink:0;background:rgba(200,169,106,.08);border:1px solid var(--border-g);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.dim-axis{font-family:var(--head);font-weight:800;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.3rem}
+.dim-title{font-family:var(--head);font-weight:800;font-size:1.1rem;letter-spacing:-.015em;margin-bottom:.4rem}
+.dim-desc{font-size:13px;color:var(--muted);line-height:1.6}
+.dim-poles{display:flex;gap:.5rem;margin-top:.75rem;flex-wrap:wrap}
+.dim-pole{font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--bg3);color:var(--muted);border:1px solid var(--border)}
+
+.arch-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem}
+.arch-tile{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1.25rem 1rem;cursor:pointer;transition:all .2s}
+.arch-tile:hover{border-color:var(--border-g);background:rgba(200,169,106,.05);transform:translateY(-3px)}
+.arch-code{font-family:var(--head);font-weight:900;font-size:1.3rem;letter-spacing:.08em;color:var(--gold);margin-bottom:.35rem}
+.arch-nm{font-family:var(--head);font-weight:700;font-size:12px;color:var(--white);line-height:1.35;margin-bottom:.3rem}
+.arch-sub{font-size:10px;color:var(--dim);line-height:1.4}
+
+.cta-section{text-align:center;padding:clamp(5rem,12vw,9rem) clamp(1.5rem,5vw,5rem);position:relative;overflow:hidden}
+.cta-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 70% at 50% 50%,rgba(200,169,106,.07),transparent 70%);pointer-events:none}
+.cta-bignum{font-family:var(--head);font-weight:900;font-size:clamp(5rem,20vw,14rem);letter-spacing:-.06em;line-height:.85;color:transparent;background:linear-gradient(135deg,rgba(200,169,106,.15),rgba(200,169,106,.03));-webkit-background-clip:text;background-clip:text;pointer-events:none;margin-bottom:-1rem;user-select:none}
+
+footer{border-top:1px solid var(--border);padding:2.5rem clamp(1.5rem,5vw,5rem);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.footer-brand{font-family:var(--head);font-weight:800;font-size:14px;letter-spacing:.1em;text-transform:uppercase}
+.footer-brand span{color:var(--gold)}
+.footer-copy{font-size:12px;color:var(--dim)}
+
+/* ── QUIZ ─────────────────────────────────────────────────── */
+#quiz-wrap{flex:1;display:flex;flex-direction:column;padding-top:64px;position:relative;min-height:100vh}
+#q-progress-bar{position:fixed;top:64px;left:0;right:0;z-index:99;background:rgba(8,8,8,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:1rem clamp(1.5rem,5vw,4rem) .7rem}
+.prog-track{position:relative;height:6px;margin:0}
+.prog-line{position:absolute;inset:0;border-radius:3px;background:var(--bg4);overflow:hidden}
+.prog-line-fill{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,#8C6E38,#C8A96A,#DBC48A);border-radius:3px;transition:width .55s cubic-bezier(.4,0,.2,1)}
+.prog-count{font-family:var(--head);font-weight:700;font-size:10px;letter-spacing:.18em;color:var(--muted);text-align:right;margin-top:7px}
+/* micro-reward toast */
+.micro-toast{position:fixed;top:128px;left:50%;transform:translateX(-50%) translateY(-16px);background:var(--bg3);border:1px solid var(--border-g);border-radius:999px;padding:10px 22px;font-family:var(--body);font-size:13px;font-weight:500;color:var(--gold-l);z-index:120;opacity:0;pointer-events:none;transition:opacity .4s,transform .4s;box-shadow:0 16px 44px -10px rgba(0,0,0,.7);white-space:nowrap}
+.micro-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.micro-toast strong{color:var(--white);font-weight:700}
+.micro-toast .spark{color:var(--gold);margin-right:.35rem}
+/* confetti */
+.confetti-bit{position:fixed;width:8px;height:8px;border-radius:2px;z-index:200;pointer-events:none;animation:confetti-fly .9s ease-out forwards}
+@keyframes confetti-fly{0%{transform:translate(0,0) scale(1) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.3) rotate(180deg);opacity:0}}
+/* reveal strand */
+.strand{display:flex;gap:7px;justify-content:center;align-items:center;height:96px;margin-bottom:1.75rem}
+.rung{display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transform:scaleY(0);transform-origin:center;animation:rung-in .42s cubic-bezier(.34,1.56,.64,1) forwards}
+.rung .dot{width:9px;height:9px;border-radius:50%;background:var(--gold);flex-shrink:0}
+.rung .bar{width:2.5px;flex:1;background:linear-gradient(180deg,var(--gold-l),var(--gold-d));margin:3px 0;border-radius:2px}
+@keyframes rung-in{to{opacity:1;transform:scaleY(1)}}
+/* slot machine */
+.slot-wrap{display:flex;gap:.55rem;justify-content:center;margin-bottom:1.5rem}
+.reel{width:clamp(50px,12vw,74px);height:clamp(66px,16vw,98px);border-radius:14px;background:var(--bg3);border:1px solid var(--border);overflow:hidden;display:flex;align-items:center;justify-content:center;transition:box-shadow .3s,border-color .3s}
+.reel.settled{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 28px -6px rgba(200,169,106,.55)}
+.reel-letter{font-family:var(--head);font-weight:900;font-size:clamp(2rem,6vw,3.2rem);background:linear-gradient(135deg,var(--gold-d),var(--gold-l));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.q-screen{position:absolute;inset:0;padding-top:80px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-left:clamp(1.5rem,5vw,5rem);padding-right:clamp(1.5rem,5vw,5rem);opacity:0;pointer-events:none;transform:translateX(60px);transition:opacity .35s ease,transform .35s ease}
+.q-screen.active{opacity:1;pointer-events:all;transform:translateX(0)}
+.intro-wrap{max-width:560px;text-align:center}
+.intro-h1{font-family:var(--head);font-weight:900;font-size:clamp(2.4rem,6vw,4rem);line-height:.96;letter-spacing:-.03em;margin-bottom:1.2rem}
+.intro-h1 em{font-style:italic;color:var(--gold)}
+.intro-sub{font-size:16px;line-height:1.7;color:var(--muted);margin-bottom:2.5rem}
+.intro-pills{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-bottom:2.5rem}
+.intro-pill{font-size:12px;font-weight:500;color:var(--muted);background:var(--bg3);border:1px solid var(--border);border-radius:999px;padding:6px 14px}
+.stage-wrap{max-width:540px;width:100%;text-align:center}
+.stage-title{font-family:var(--head);font-weight:800;font-size:clamp(1.6rem,4vw,2.4rem);letter-spacing:-.025em;margin-bottom:.6rem}
+.stage-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:2rem}
+.stage-btn{display:flex;flex-direction:column;align-items:flex-start;gap:.25rem;padding:1.2rem 1.5rem;background:var(--bg2);border:1.5px solid var(--border);border-radius:var(--r);cursor:pointer;transition:all .2s;text-align:left}
+.stage-btn:hover,.stage-btn.selected{border-color:var(--gold);background:rgba(200,169,106,.07)}
+.s-icon{font-size:24px;margin-bottom:.25rem}
+.s-title{font-family:var(--head);font-weight:700;font-size:14px;color:var(--white)}
+.s-desc{font-size:11px;color:var(--muted);line-height:1.4}
+.q-wrap{max-width:620px;width:100%}
+.q-step{font-family:var(--body);font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+.q-text{font-family:var(--head);font-weight:800;font-size:clamp(1.3rem,3.5vw,1.9rem);line-height:1.15;letter-spacing:-.025em;margin-bottom:2rem;color:var(--white)}
+.opts-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1.5rem}
+.opt-card{display:flex;flex-direction:row;align-items:center;gap:.85rem;padding:1rem 1.1rem;background:var(--bg2);border:1.5px solid var(--border);border-radius:var(--r);cursor:pointer;transition:all .18s cubic-bezier(.34,1.56,.64,1);text-align:left;font-family:inherit}
+.opt-card:hover{border-color:var(--border-g);background:rgba(200,169,106,.05);transform:translateY(-2px)}
+.opt-card.selected{border-color:var(--gold);background:rgba(200,169,106,.12);transform:scale(1.02)}
+.opt-icon{width:44px;height:44px;flex-shrink:0;border-radius:12px;background:rgba(200,169,106,.08);border:1px solid var(--border-g);display:flex;align-items:center;justify-content:center;color:var(--gold);transition:all .2s}
+.opt-icon svg{width:22px;height:22px}
+.opt-card:hover .opt-icon{background:rgba(200,169,106,.16)}
+.opt-card.selected .opt-icon{background:var(--gold);color:#080808;border-color:var(--gold)}
+.opt-text{font-size:13.5px;font-weight:500;line-height:1.4;color:var(--white);flex:1}
+.opt-key{margin-left:auto;align-self:flex-start;font-family:var(--head);font-weight:700;font-size:10px;color:var(--dim);border:1px solid var(--border);border-radius:6px;padding:2px 7px;flex-shrink:0}
+.opt-card.selected .opt-key{color:var(--gold);border-color:var(--border-g)}
+@keyframes opt-pop{0%{transform:scale(1)}50%{transform:scale(1.06)}100%{transform:scale(1.02)}}
+.opt-bounce{animation:opt-pop .3s cubic-bezier(.34,1.56,.64,1)}
+.q-nav{display:flex;justify-content:space-between;align-items:center}
+.q-back{background:none;border:none;cursor:pointer;font-family:var(--body);font-size:14px;color:var(--muted);display:flex;align-items:center;gap:.4rem;padding:8px 0;transition:color .2s}
+.q-back:hover{color:var(--white)}
+.save-wrap{max-width:440px;text-align:center}
+.save-title{font-family:var(--head);font-weight:800;font-size:clamp(1.4rem,3.5vw,2rem);letter-spacing:-.025em;margin-bottom:.75rem}
+.save-sub{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:1.75rem}
+.save-input{width:100%;padding:14px 18px;background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--r);color:var(--white);font-family:var(--body);font-size:15px;outline:none;transition:border-color .2s;margin-bottom:1rem}
+.save-input:focus{border-color:var(--gold)}
+.save-input::placeholder{color:var(--dim)}
+.save-skip{background:none;border:none;cursor:pointer;font-family:var(--body);font-size:13px;color:var(--dim);margin-top:.75rem;transition:color .2s;display:block;width:100%;text-align:center}
+.save-skip:hover{color:var(--muted)}
+.comp-wrap{max-width:480px;text-align:center}
+.comp-title{font-family:var(--head);font-weight:800;font-size:clamp(1.6rem,4vw,2.4rem);letter-spacing:-.025em;margin-bottom:.75rem}
+.comp-sub{font-size:14px;color:var(--muted);margin-bottom:2.5rem}
+.dna-loader{display:flex;gap:.75rem;justify-content:center;margin-bottom:2rem}
+.dna-dim{display:flex;flex-direction:column;align-items:center;gap:.4rem}
+.dna-letter{font-family:var(--head);font-weight:800;font-size:18px;color:var(--gold);opacity:0;animation:pop-in .4s ease forwards}
+.dna-bar{width:6px;height:0;background:linear-gradient(180deg,var(--gold-d),var(--gold-l));border-radius:3px;animation:grow-bar 1.2s ease forwards}
+@keyframes pop-in{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
+@keyframes grow-bar{from{height:0}to{height:80px}}
+.comp-code{font-family:var(--head);font-weight:900;font-size:clamp(2.4rem,8vw,4rem);letter-spacing:.3em;color:transparent;background:linear-gradient(135deg,var(--gold-d),var(--gold-l));-webkit-background-clip:text;background-clip:text;opacity:0;margin-bottom:.5rem}
+.comp-name{font-family:var(--head);font-weight:700;font-size:1.1rem;color:var(--muted);opacity:0}
+
+/* ── RESULT ───────────────────────────────────────────────── */
+.reveal-hero{position:relative;overflow:hidden;padding:clamp(2.5rem,6vw,4.5rem) clamp(1.5rem,5vw,4rem) clamp(2rem,4vw,3rem)}
+.rh-bg{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 90% 80% at 80% 10%,var(--rh-accent,rgba(200,169,106,.18)),transparent 60%),radial-gradient(ellipse 70% 60% at 10% 90%,rgba(200,169,106,.08),transparent 60%)}
+.rh-bg::after{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(ellipse 80% 70% at 70% 30%,black 20%,transparent 80%)}
+.rh-inner{position:relative;max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center;min-height:64vh}
+.rh-left{min-width:0}
+.rh-eyebrow{font-family:var(--body);font-size:11px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.rh-code{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--head);font-weight:800;font-size:13px;letter-spacing:.35em;color:var(--gold);border:1px solid var(--border-g);background:rgba(200,169,106,.07);border-radius:999px;padding:6px 16px;margin:1rem 0 1.2rem}
+.rh-code::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.rh-name{font-family:var(--head);font-weight:900;font-size:clamp(2.6rem,6.5vw,5rem);line-height:.94;letter-spacing:-.04em;margin-bottom:1rem;background:linear-gradient(135deg,#fff 55%,var(--gold-l));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.rh-tagline{font-size:clamp(1rem,1.7vw,1.2rem);line-height:1.6;color:var(--bone-2,rgba(255,255,255,.7));max-width:460px;margin-bottom:1.4rem}
+.rh-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.6rem}
+.rh-tag{font-family:var(--body);font-size:12px;font-weight:600;color:var(--gold-l);background:rgba(200,169,106,.08);border:1px solid var(--border-g);border-radius:999px;padding:5px 14px}
+.rh-quote{border-left:3px solid var(--gold);padding:.5rem 0 .5rem 1.2rem;font-size:14px;font-style:italic;line-height:1.6;color:var(--muted);margin-bottom:1.8rem;max-width:460px}
+.rh-actions{display:flex;flex-wrap:wrap;gap:1rem}
+.rh-right{display:flex;align-items:center;justify-content:center;min-width:0}
+.rh-visual{position:relative;width:100%;max-width:360px;aspect-ratio:3/4;border-radius:24px;overflow:hidden;border:1px solid var(--border-g);background:linear-gradient(160deg,rgba(200,169,106,.12),rgba(8,8,8,.4));box-shadow:0 40px 90px -24px rgba(0,0,0,.85)}
+.rh-watermark{position:absolute;top:8px;right:14px;font-family:var(--head);font-weight:900;font-size:clamp(3rem,8vw,5rem);letter-spacing:.05em;color:rgba(255,255,255,.05);pointer-events:none;z-index:1}
+.rh-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;z-index:2;background-repeat:no-repeat;background-size:168%;background-position:73% 30%}
+.rh-visual::after{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(180deg,transparent 55%,rgba(8,8,8,.55))}
+/* hero content is always visible (the reveal drama lives in the slot-machine) */
+.rh-left>*{opacity:1;transform:none}
+.rh-visual{opacity:1;transform:none}
+/* section nav */
+.rh-nav{position:sticky;top:64px;z-index:80;background:rgba(8,8,8,.92);backdrop-filter:blur(16px);border-top:1px solid var(--border);border-bottom:1px solid var(--border);display:flex;gap:.4rem;overflow-x:auto;padding:.7rem clamp(1.5rem,5vw,4rem);scrollbar-width:none}
+.rh-nav::-webkit-scrollbar{display:none}
+.rh-nav a{flex-shrink:0;font-family:var(--head);font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:7px 14px;border-radius:999px;transition:all .2s;white-space:nowrap}
+.rh-nav a:hover{color:var(--white);background:var(--bg3)}
+@keyframes fade-up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.res-sections{max-width:900px;margin:0 auto;padding:0 clamp(1.5rem,5vw,4rem) 6rem}
+/* PNG card in hero */
+.rh-cardwrap{display:flex;flex-direction:column;align-items:center;gap:1.1rem;width:100%;max-width:380px}
+.rh-cardimg{width:100%;height:auto;border-radius:18px;border:1px solid var(--border-g);box-shadow:0 40px 90px -24px rgba(0,0,0,.85);display:block}
+.rh-share{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+.rh-share .share-btn{padding:8px 15px;font-size:12px}
+/* overview + insight */
+.overview-text{font-size:clamp(1rem,1.6vw,1.15rem);line-height:1.8;color:var(--bone-2,rgba(255,255,255,.7));max-width:760px}
+.insight-box{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1.75rem 2rem;font-size:15px;line-height:1.8;color:var(--muted);display:flex;flex-direction:column;gap:1rem}
+.insight-box p{font-size:15px;line-height:1.8;color:var(--muted)}
+/* roles */
+.roles-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.role-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1.5rem;display:flex;gap:1rem;align-items:flex-start}
+.role-ic{width:42px;height:42px;flex-shrink:0;border-radius:11px;background:rgba(200,169,106,.1);border:1px solid var(--border-g);display:flex;align-items:center;justify-content:center;color:var(--gold)}
+.role-ic svg{width:22px;height:22px}
+.role-name{font-family:var(--head);font-weight:700;font-size:15px;margin-bottom:.3rem}
+.role-desc{font-size:12.5px;color:var(--muted);line-height:1.55}
+/* figures */
+.figures-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.figure-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1.25rem 1.4rem;display:flex;gap:1rem;align-items:center}
+.figure-av{width:48px;height:48px;flex-shrink:0;border-radius:50%;background:linear-gradient(135deg,var(--gold-d),var(--gold-l));color:#080808;display:flex;align-items:center;justify-content:center;font-family:var(--head);font-weight:800;font-size:16px;letter-spacing:.02em}
+.figure-name{font-family:var(--head);font-weight:700;font-size:15px}
+.figure-role{font-size:12px;color:var(--gold);margin-top:.15rem}
+.r-sec{margin-bottom:3rem}
+.r-sec-title{font-family:var(--head);font-weight:800;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:1.25rem;padding-bottom:.75rem;border-bottom:1px solid var(--border)}
+
+#dna-card{width:380px;max-width:100%;background:linear-gradient(160deg,#0D1614 0%,#080808 60%);border:1px solid rgba(200,169,106,.2);border-radius:20px;overflow:hidden;position:relative;margin:0 auto 2rem;box-shadow:0 32px 80px -20px rgba(0,0,0,.9),0 0 0 1px rgba(200,169,106,.08)}
+.card-glow{position:absolute;top:-60px;right:-60px;width:220px;height:220px;background:radial-gradient(circle,rgba(200,169,106,.2),transparent 70%);pointer-events:none}
+.card-top{padding:1.5rem 1.5rem 1rem;border-bottom:1px solid rgba(255,255,255,.06)}
+.card-brand{font-family:var(--head);font-weight:800;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:.8rem;display:flex;align-items:center;gap:.5rem}
+.card-brand::before{content:'';display:inline-block;width:20px;height:2px;background:var(--gold);border-radius:1px}
+.card-label{font-family:var(--body);font-size:10px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem}
+.card-name{font-family:var(--head);font-weight:900;font-size:1.6rem;line-height:1.05;letter-spacing:-.03em;color:var(--white);margin-bottom:.3rem}
+.card-code-disp{font-family:var(--head);font-weight:700;font-size:12px;letter-spacing:.3em;color:var(--gold);opacity:.8}
+.card-tagline{font-size:11px;line-height:1.5;color:var(--muted);margin-top:.6rem}
+.card-mid{padding:1rem 1.5rem}
+.card-spec-label{font-family:var(--body);font-size:9px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:.75rem}
+.card-spec-row{display:flex;gap:.5rem;margin-bottom:.5rem;align-items:center}
+.card-spec-l{font-family:var(--head);font-weight:800;font-size:13px;color:var(--gold);width:16px;flex-shrink:0}
+.card-spec-bg{flex:1;height:4px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden}
+.card-spec-fill{height:100%;background:linear-gradient(90deg,var(--gold-d),var(--gold-l));border-radius:2px}
+.card-spec-pct{font-family:var(--head);font-weight:700;font-size:11px;color:var(--muted);width:32px;text-align:right;flex-shrink:0}
+.card-str{padding:0 1.5rem}
+.card-str-label{font-family:var(--body);font-size:9px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem}
+.card-str-items{display:flex;flex-direction:column;gap:.3rem}
+.card-str-item{font-size:11px;color:rgba(255,255,255,.7);display:flex;align-items:center;gap:.4rem}
+.card-str-item::before{content:'✦';color:var(--gold);font-size:8px;flex-shrink:0}
+.card-quote-disp{padding:.8rem 1.5rem;font-size:10px;font-style:italic;color:var(--muted);line-height:1.6;border-top:1px solid rgba(255,255,255,.05)}
+.card-footer-disp{padding:.75rem 1.5rem;background:rgba(200,169,106,.05);border-top:1px solid rgba(200,169,106,.12);display:flex;justify-content:space-between;align-items:center}
+.card-footer-brand{font-family:var(--head);font-weight:800;font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}
+.card-footer-url{font-size:9px;color:var(--dim);letter-spacing:.05em}
+
+.share-row{display:flex;flex-wrap:wrap;gap:.75rem}
+.share-btn{display:inline-flex;align-items:center;gap:.5rem;padding:10px 20px;border-radius:999px;font-family:var(--body);font-weight:600;font-size:13px;cursor:pointer;border:none;text-decoration:none;transition:all .2s}
+.share-btn:hover{transform:translateY(-2px)}
+.s-wa{background:#25D366;color:#000}
+.s-tw{background:#1DA1F2;color:#fff}
+.s-li{background:#0A66C2;color:#fff}
+.s-ig{background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff}
+.s-dl{background:var(--bg3);color:var(--gold);border:1.5px solid var(--border-g)}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.trait-box{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1.25rem}
+.trait-box-title{font-family:var(--head);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.75rem}
+.trait-box.str .trait-box-title{color:#6DBF8A}
+.trait-box.blind .trait-box-title{color:#E8895A}
+.trait-list{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.trait-list li{font-size:13px;line-height:1.5;color:var(--muted);display:flex;align-items:flex-start;gap:.5rem}
+.trait-list.str li::before{content:'✓';color:#6DBF8A;flex-shrink:0;font-weight:700}
+.trait-list.blind li::before{content:'⚠';color:#E8895A;flex-shrink:0;font-size:11px}
+
+.spec-grid-r{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.spec-col{display:flex;flex-direction:column;align-items:center;gap:.5rem}
+.spec-letter{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--head);font-weight:800;font-size:18px;background:rgba(200,169,106,.15);color:var(--gold);border:1.5px solid var(--border-g)}
+.spec-pct{font-family:var(--head);font-size:16px;font-weight:800;color:var(--gold)}
+.spec-bar-w{width:100%;height:6px;background:var(--bg3);border-radius:3px;overflow:hidden}
+.spec-bar-f{height:100%;background:linear-gradient(90deg,var(--gold-d),var(--gold-l));border-radius:3px;transition:width 1.2s cubic-bezier(.4,0,.2,1)}
+.spec-lbl{font-family:var(--body);font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:center}
+
+.collab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
+.collab-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1rem;text-align:center;cursor:pointer;transition:all .2s}
+.collab-card:hover{border-color:var(--border-g);transform:translateY(-2px)}
+.collab-code{font-family:var(--head);font-weight:900;font-size:1.4rem;letter-spacing:.1em;color:var(--gold);margin-bottom:.3rem}
+.collab-name{font-size:11px;color:var(--muted);line-height:1.4}
+
+.tab-bar{display:flex;gap:.5rem;margin-bottom:1.5rem}
+.tab-btn{font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.05em;padding:8px 20px;border-radius:999px;border:1.5px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;transition:all .2s}
+.tab-btn.active{background:var(--gold);color:#080808;border-color:var(--gold)}
+.tab-panel{display:none}
+.tab-panel.active{display:flex;flex-direction:column;gap:.6rem}
+.play-item{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.25rem;font-size:14px;color:var(--muted);line-height:1.6;display:flex;align-items:flex-start;gap:.75rem}
+.play-num{font-family:var(--head);font-weight:800;font-size:11px;color:var(--gold);min-width:20px}
+
+.style-grid-r{display:flex;flex-direction:column;gap:.75rem}
+.style-row{display:flex;gap:1rem;align-items:flex-start;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.25rem}
+.style-lbl{font-family:var(--head);font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);min-width:90px;padding-top:2px}
+.style-txt{font-size:13px;color:var(--muted);line-height:1.6}
+.quote-block{border-left:3px solid var(--gold);padding:1rem 1.5rem;background:rgba(200,169,106,.04);border-radius:0 var(--r) var(--r) 0;font-size:15px;font-style:italic;line-height:1.7;color:var(--muted)}
+
+#sticky-share{position:fixed;bottom:0;left:0;right:0;background:rgba(8,8,8,.95);backdrop-filter:blur(20px);border-top:1px solid var(--border);padding:1rem clamp(1.5rem,5vw,4rem);display:flex;align-items:center;justify-content:space-between;gap:1rem;z-index:90;transform:translateY(100%);transition:transform .4s ease}
+#sticky-share.visible{transform:translateY(0)}
+.sticky-code{font-family:var(--head);font-weight:800;font-size:14px;color:var(--gold);letter-spacing:.15em}
+.sticky-name{font-size:12px;color:var(--muted)}
+
+@media(max-width:900px){.steps-grid{grid-template-columns:repeat(2,1fr)}.dims-grid{grid-template-columns:1fr}.arch-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:820px){.rh-inner{grid-template-columns:1fr;text-align:center;min-height:0;gap:2rem}.rh-tagline,.rh-quote{margin-left:auto;margin-right:auto}.rh-actions,.rh-tags{justify-content:center}.rh-visual{max-width:260px;margin:0 auto;order:-1}.rh-quote{text-align:left}}
+@media(max-width:700px){.two-col{grid-template-columns:1fr}.roles-grid{grid-template-columns:1fr}.figures-grid{grid-template-columns:1fr}.opts-grid{grid-template-columns:1fr}.stage-grid{grid-template-columns:1fr}.spec-grid-r{grid-template-columns:repeat(2,1fr)}.collab-grid{grid-template-columns:repeat(3,1fr)}.r-name{font-size:clamp(2rem,10vw,3rem)}}
+@media(max-width:600px){.arch-grid{grid-template-columns:repeat(2,1fr)}.hero-stats{gap:1.5rem}.stat-div{display:none}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo" onclick="goPage('landing')">ENTREPRENEUR <span>DNA</span></div>
+  <div class="nav-right">
+    <button class="nav-link" onclick="goPage('landing')">Home</button>
+    <button class="nav-link" id="nav-retake" style="display:none" onclick="startTest()">Retake →</button>
+    <button class="btn btn-gold" style="padding:9px 22px;font-size:13px" onclick="startTest()">Take the Test</button>
+  </div>
+</nav>
+
+<!-- ═══════════════ LANDING PAGE ═══════════════ -->
+<div class="page active" id="page-landing">
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-kicker">Discover Your Founder Archetype</div>
+    <h1 class="hero-h1">Know <em>exactly</em><br>who you are<br>as a founder.</h1>
+    <p class="hero-sub">4 minutes. 12 behavioral questions. 16 founder archetypes. Understand your blind spots, your superpowers, and who completes you.</p>
+    <div class="hero-cta-row">
+      <button class="btn btn-gold btn-lg" onclick="startTest()">Discover My DNA &nbsp;→</button>
+      <button class="btn btn-outline btn-lg" onclick="document.getElementById('how-section').scrollIntoView({behavior:'smooth'})">How It Works</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><div class="stat-num">16</div><div class="stat-label">Archetypes</div></div>
+      <div class="stat-div"></div>
+      <div class="stat-item"><div class="stat-num">4</div><div class="stat-label">Dimensions</div></div>
+      <div class="stat-div"></div>
+      <div class="stat-item"><div class="stat-num">4 min</div><div class="stat-label">To complete</div></div>
+      <div class="stat-div"></div>
+      <div class="stat-item"><div class="stat-num">∞</div><div class="stat-label">Self-awareness</div></div>
+    </div>
+  </section>
+
+  <section id="how-section" class="lp-divider">
+    <div class="lp-section">
+      <div class="lp-head"><div class="eyebrow" style="margin-bottom:1rem">The Process</div><h2 class="lp-title">From quiz to clarity in 4 minutes</h2></div>
+      <div class="steps-grid">
+        <div class="step-card"><div class="step-num">01</div><div class="step-icon">🎯</div><div class="step-title">Take the Quiz</div><div class="step-desc">12 behavioral questions, real founder scenarios with 4 options each.</div></div>
+        <div class="step-card"><div class="step-num">02</div><div class="step-icon">🧬</div><div class="step-title">Get Your DNA Code</div><div class="step-desc">Your answers map to 4 dimensions, generating your unique 4-letter archetype code.</div></div>
+        <div class="step-card"><div class="step-num">03</div><div class="step-icon">📊</div><div class="step-title">See Your Profile</div><div class="step-desc">Strengths, blind spots, action style, and your personalised 90-day playbook.</div></div>
+        <div class="step-card"><div class="step-num">04</div><div class="step-icon">🤝</div><div class="step-title">Share &amp; Match</div><div class="step-desc">Download your DNA card, share to social, find your ideal co-founder matches.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="lp-section">
+      <div class="lp-head"><div class="eyebrow" style="margin-bottom:1rem">The Framework</div><h2 class="lp-title">4 dimensions that define every founder</h2></div>
+      <div class="dims-grid">
+        <div class="dim-card"><div class="dim-icon">🔭</div><div><div class="dim-axis">Dimension 1</div><div class="dim-title">Vision vs Pragmatism</div><div class="dim-desc">Do you build for a 10-year horizon, or lock in on what moves the needle today?</div><div class="dim-poles"><span class="dim-pole">V · Visionary</span><span class="dim-pole">P · Pragmatic</span></div></div></div>
+        <div class="dim-card"><div class="dim-icon">📊</div><div><div class="dim-axis">Dimension 2</div><div class="dim-title">Analytical vs Spontaneous</div><div class="dim-desc">Do you rely on data and models, or your gut, intuition and speed?</div><div class="dim-poles"><span class="dim-pole">A · Analytical</span><span class="dim-pole">S · Spontaneous</span></div></div></div>
+        <div class="dim-card"><div class="dim-icon">🎯</div><div><div class="dim-axis">Dimension 3</div><div class="dim-title">Task-focused vs Individual</div><div class="dim-desc">Do you optimise for systems and metrics, or people, culture and empathy?</div><div class="dim-poles"><span class="dim-pole">T · Task-Focused</span><span class="dim-pole">I · Individual</span></div></div></div>
+        <div class="dim-card"><div class="dim-icon">⚔️</div><div><div class="dim-axis">Dimension 4</div><div class="dim-title">Competitive vs Collaborative</div><div class="dim-desc">Do you win by outcompeting rivals, or building alliances that multiply power?</div><div class="dim-poles"><span class="dim-pole">R · Competitive</span><span class="dim-pole">K · Collaborative</span></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-divider">
+    <div class="lp-section">
+      <div class="lp-head"><div class="eyebrow" style="margin-bottom:1rem">16 Archetypes</div><h2 class="lp-title">Which one are you?</h2></div>
+      <div class="arch-grid" id="arch-grid-lp"></div>
+      <div style="text-align:center;margin-top:2.5rem"><button class="btn btn-gold btn-lg" onclick="startTest()">Find My Archetype →</button></div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="cta-bignum">DNA</div>
+    <div class="eyebrow" style="margin-bottom:1rem">Ready to find out?</div>
+    <h2 class="lp-title">Discover your <em style="font-style:italic;color:var(--gold)">Entrepreneur DNA</em></h2>
+    <p style="font-size:16px;color:var(--muted);margin:1.5rem auto 2.5rem;max-width:420px;line-height:1.7">Join founders who've used their DNA to build better teams, avoid blind spots, and move faster with clarity.</p>
+    <button class="btn btn-gold btn-lg" onclick="startTest()">Start the 4-Minute Test →</button>
+  </section>
+
+  <footer>
+    <div class="footer-brand">ENTREPRENEUR <span>DNA</span></div>
+    <div class="footer-copy">© 2025 Entrepreneur DNA. All rights reserved.</div>
+    <div style="font-size:12px;color:var(--dim)">entrepreneurdna.id</div>
+  </footer>
+</div>
+
+<!-- ═══════════════ QUIZ PAGE ═══════════════ -->
+<div class="page" id="page-quiz">
+  <div id="quiz-wrap">
+    <div id="q-progress-bar">
+      <div class="prog-track">
+        <div class="prog-line"><div class="prog-line-fill" id="prog-line-fill"></div></div>
+      </div>
+      <div class="prog-count" id="prog-count">1 / 12</div>
+    </div>
+
+    <div class="q-screen active" id="qs-question">
+      <div class="q-wrap">
+        <div class="q-step" id="q-step">QUESTION 1 / 12</div>
+        <div class="q-text" id="q-text">Loading…</div>
+        <div class="opts-grid" id="opts-grid"></div>
+        <div class="q-nav">
+          <button class="q-back" id="q-back-btn" onclick="qGoBack()">← Back</button>
+          <span style="font-size:11px;color:var(--dim)">Use <strong style="color:var(--muted)">1–4</strong> keys or tap</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-screen" id="qs-email">
+      <div class="save-wrap">
+        <div class="eyebrow" style="margin-bottom:1rem">Last step</div>
+        <h2 class="save-title">Your result is ready.</h2>
+        <p class="save-sub">Enter your details to unlock your Entrepreneur DNA profile and receive your personalised 90-day playbook.</p>
+        <input class="save-input" type="text" id="em-name" placeholder="Your name" oninput="validateEmailForm()" autocomplete="name">
+        <input class="save-input" type="email" id="em-email" placeholder="Email address" oninput="validateEmailForm()" onkeydown="if(event.key==='Enter')submitEmail()" autocomplete="email">
+        <button class="btn btn-gold" id="em-submit" style="width:100%;justify-content:center;opacity:.4;pointer-events:none" onclick="submitEmail()">Unlock My Result →</button>
+        <p style="font-size:11px;color:var(--dim);margin-top:1rem;line-height:1.5">We will only use this to send your report. No spam.</p>
+      </div>
+    </div>
+
+    <div class="q-screen" id="qs-computing">
+      <div class="comp-wrap">
+        <div class="eyebrow" style="margin-bottom:1rem">Sequencing your founder genome…</div>
+        <h2 class="comp-title">Assembling<br>your DNA</h2>
+        <div class="strand" id="strand"></div>
+        <div class="slot-wrap" id="slot-wrap" style="display:none">
+          <div class="reel"><span class="reel-letter" id="reel0">V</span></div>
+          <div class="reel"><span class="reel-letter" id="reel1">A</span></div>
+          <div class="reel"><span class="reel-letter" id="reel2">T</span></div>
+          <div class="reel"><span class="reel-letter" id="reel3">R</span></div>
+        </div>
+        <div class="comp-name" id="comp-name"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ RESULT PAGE ═══════════════ -->
+<div class="page" id="page-result">
+  <div style="padding-top:64px">
+    <section class="reveal-hero" id="reveal-hero">
+      <div class="rh-bg"></div>
+      <div class="rh-inner">
+        <div class="rh-left">
+          <div class="rh-eyebrow">Your Entrepreneur DNA</div>
+          <div class="rh-code" id="r-code">----</div>
+          <h1 class="rh-name" id="r-name">Loading…</h1>
+          <p class="rh-tagline" id="r-tagline"></p>
+          <div class="rh-tags" id="r-tags"></div>
+          <blockquote class="rh-quote" id="r-quote-hero"></blockquote>
+          <div class="rh-actions">
+            <button class="btn btn-gold btn-lg" onclick="downloadCard()">Download My Card</button>
+            <button class="btn btn-outline btn-lg" onclick="startTest()">Retake Quiz</button>
+          </div>
+        </div>
+        <div class="rh-right">
+          <div class="rh-cardwrap">
+            <img class="rh-cardimg" id="r-card-img" alt="Your Entrepreneur DNA card" />
+            <div class="rh-share">
+              <button class="share-btn s-dl" onclick="downloadCard()">Download</button>
+              <button class="share-btn s-wa" id="btn-wa">WhatsApp</button>
+              <button class="share-btn s-tw" id="btn-tw">Twitter / X</button>
+              <button class="share-btn s-li" id="btn-li">LinkedIn</button>
+              <button class="share-btn s-ig" onclick="downloadCard()">Instagram</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <nav class="rh-nav">
+      <a href="#sec-overview">Overview</a>
+      <a href="#sec-spectrum">Spectrum</a>
+      <a href="#sec-strengths">Strengths</a>
+      <a href="#sec-style">How You Operate</a>
+      <a href="#sec-roles">Ideal Roles</a>
+      <a href="#sec-collab">Co-Founders</a>
+      <a href="#sec-figures">Figures</a>
+      <a href="#sec-playbook">90-Day Plan</a>
+    </nav>
+
+    <div class="res-sections">
+      <div class="r-sec" id="sec-overview">
+        <div class="r-sec-title">Overview</div>
+        <p class="overview-text" id="r-overview"></p>
+      </div>
+
+      <div class="r-sec" id="sec-spectrum">
+        <div class="r-sec-title">Your DNA Spectrum</div>
+        <div class="spec-grid-r" id="r-spectrum"></div>
+      </div>
+
+      <div class="r-sec" id="sec-strengths">
+        <div class="r-sec-title">Strengths &amp; Blind Spots</div>
+        <div class="two-col">
+          <div class="trait-box str"><div class="trait-box-title">✓ Core Strengths</div><ul class="trait-list str" id="r-strengths"></ul></div>
+          <div class="trait-box blind"><div class="trait-box-title">⚠ Blind Spots</div><ul class="trait-list blind" id="r-blindspots"></ul></div>
+        </div>
+      </div>
+
+      <div class="r-sec" id="sec-style">
+        <div class="r-sec-title">How You Operate</div>
+        <div class="style-grid-r" id="r-styles"></div>
+      </div>
+
+      <div class="r-sec" id="sec-roles">
+        <div class="r-sec-title">Recommended Roles</div>
+        <div class="roles-grid" id="r-roles"></div>
+      </div>
+
+      <div class="r-sec" id="sec-collab">
+        <div class="r-sec-title">Your Top Co-Founder Matches</div>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:1.25rem" id="r-rationale"></p>
+        <div class="collab-grid" id="r-collabs"></div>
+        <div style="font-family:var(--head);font-weight:700;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:2rem 0 1rem">Contrast Types</div>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:1.25rem">The archetypes furthest from you. Great for stretch, friction, and complementary perspective.</p>
+        <div class="collab-grid" id="r-contrast"></div>
+      </div>
+
+      <div class="r-sec" id="sec-figures">
+        <div class="r-sec-title">Inspirational Figures</div>
+        <div class="figures-grid" id="r-figures"></div>
+      </div>
+
+      <div class="r-sec" id="sec-playbook">
+        <div class="r-sec-title">Your 90-Day Playbook</div>
+        <div class="tab-bar">
+          <button class="tab-btn active" onclick="switchTab('d30',this)">Day 1–30</button>
+          <button class="tab-btn" onclick="switchTab('d60',this)">Day 31–60</button>
+          <button class="tab-btn" onclick="switchTab('d90',this)">Day 61–90</button>
+        </div>
+        <div class="tab-panel active" id="tab-d30"></div>
+        <div class="tab-panel" id="tab-d60"></div>
+        <div class="tab-panel" id="tab-d90"></div>
+      </div>
+
+      <div class="r-sec" id="sec-insights">
+        <div class="r-sec-title">Insights &amp; Implications</div>
+        <div class="insight-box" id="r-insight"></div>
+      </div>
+
+      <div class="r-sec" style="text-align:center;padding:3rem 0">
+        <div class="eyebrow" style="margin-bottom:1rem">Know someone who should try this?</div>
+        <h2 style="font-family:var(--head);font-weight:900;font-size:clamp(1.8rem,4vw,3rem);letter-spacing:-.03em;margin-bottom:1.5rem">Share Entrepreneur DNA</h2>
+        <div class="share-row" style="justify-content:center">
+          <button class="share-btn s-wa" id="btn-wa2">Share on WhatsApp</button>
+          <button class="share-btn s-tw" id="btn-tw2">Share on Twitter</button>
+          <button class="btn btn-outline" onclick="startTest()">Retake the Quiz</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="sticky-share">
+    <div><div class="sticky-code" id="sticky-code">----</div><div class="sticky-name" id="sticky-name">Your Entrepreneur DNA</div></div>
+    <div class="share-row">
+      <button class="share-btn s-dl" onclick="downloadCard()">Card</button>
+      <button class="share-btn s-wa" id="sticky-wa">WhatsApp</button>
+      <button class="share-btn s-tw" id="sticky-tw">Tweet</button>
+    </div>
+  </div>
+</div>
+
+<div id="img-pool" style="display:none" aria-hidden="true">
+<img data-code="VATR" src="cards/VATR.jpg" alt="">
+<img data-code="VATK" src="cards/VATK.jpg" alt="">
+<img data-code="VAIR" src="cards/VAIR.jpg" alt="">
+<img data-code="VAIK" src="cards/VAIK.jpg" alt="">
+<img data-code="VSTR" src="cards/VSTR.jpg" alt="">
+<img data-code="VSTK" src="cards/VSTK.jpg" alt="">
+<img data-code="VSIR" src="cards/VSIR.jpg" alt="">
+<img data-code="VSIK" src="cards/VSIK.jpg" alt="">
+<img data-code="PATR" src="cards/PATR.jpg" alt="">
+<img data-code="PATK" src="cards/PATK.jpg" alt="">
+<img data-code="PAIR" src="cards/PAIR.jpg" alt="">
+<img data-code="PAIK" src="cards/PAIK.jpg" alt="">
+<img data-code="PSTR" src="cards/PSTR.jpg" alt="">
+<img data-code="PSTK" src="cards/PSTK.jpg" alt="">
+<img data-code="PSIR" src="cards/PSIR.jpg" alt="">
+<img data-code="PSIK" src="cards/PSIK.jpg" alt="">
+</div>
+
+<script src="data.js"></script>
+<script>
+// ── PAGE ROUTER ───────────────────────────────────────────
+function goPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  window.scrollTo(0, 0);
+  document.getElementById('nav-retake').style.display = page === 'result' ? 'block' : 'none';
+  if (page === 'result') renderResult(currentCode);
+}
+
+function hexToRgba(hex, a) {
+  const h = hex.replace('#', '');
+  const n = parseInt(h.length === 3 ? h.split('').map(c => c + c).join('') : h, 16);
+  return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
+}
+
+// ── QUIZ STATE ────────────────────────────────────────────
+let qState = { stage: null, currentQ: 0, answers: [], scores: { V:0,P:0,A:0,S:0,T:0,I:0,R:0,K:0 }, selectedOpt: null, showedSave: false };
+let currentCode = 'VATR';
+
+// ── PREMIUM ICONS (per dimension) ─────────────────────────
+const DIM_ICONS = {
+  V: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path></svg>',
+  P: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 13h6l-1 9 9-11h-6l1-9z"></path></svg>',
+  A: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="20" x2="6" y2="14"></line><line x1="12" y1="20" x2="12" y2="9"></line><line x1="18" y1="20" x2="18" y2="4"></line></svg>',
+  S: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h13a3 3 0 1 0-3-3"></path><path d="M2 16h9a3 3 0 1 1-3 3"></path></svg>',
+  T: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.4" fill="currentColor"></circle></svg>',
+  I: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3 5.5 5.5 0 0 0 12 5.5 5.5 5.5 0 0 0 7.5 3 5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"></path></svg>',
+  R: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>',
+  K: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>'
+};
+const DIM_NAME = { V:'Visionary', P:'Pragmatist', A:'Analyst', S:'Free Spirit', T:'Operator', I:'People-Person', R:'Competitor', K:'Connector' };
+const AXES = [['V','P'],['A','S'],['T','I'],['R','K']];
+
+function startTest() {
+  qState = { stage: 'growth', currentQ: 0, answers: [], scores: { V:0,P:0,A:0,S:0,T:0,I:0,R:0,K:0 }, selectedOpt: null };
+  goPage('quiz');
+  qLoadQ(0);
+  qShow('qs-question');
+  qUpdateProgress();
+}
+function resetQuiz() { startTest(); }
+
+function qShow(id) {
+  document.querySelectorAll('.q-screen').forEach(s => { s.classList.remove('active'); });
+  document.getElementById(id).classList.add('active');
+}
+
+function qLoadQ(idx) {
+  const q = QUIZ_QUESTIONS[idx];
+  qState.selectedOpt = null;
+  document.getElementById('q-step').textContent = `QUESTION ${idx + 1} / ${QUIZ_QUESTIONS.length}`;
+  document.getElementById('q-text').textContent = q.q;
+  const grid = document.getElementById('opts-grid');
+  grid.innerHTML = '';
+  q.options.forEach((opt, i) => {
+    const card = document.createElement('button');
+    card.className = 'opt-card';
+    card.innerHTML = `<span class="opt-icon">${DIM_ICONS[opt.dim] || ''}</span><span class="opt-text">${opt.text}</span><span class="opt-key">${i + 1}</span>`;
+    card.onclick = () => qSelectOpt(card, opt.dim, i);
+    grid.appendChild(card);
+  });
+  const prev = qState.answers[idx];
+  if (prev !== undefined) grid.querySelectorAll('.opt-card')[prev.optIdx]?.classList.add('selected');
+  const backBtn = document.getElementById('q-back-btn');
+  backBtn.textContent = idx === 0 ? '← Exit' : '← Back';
+}
+
+function qSelectOpt(card, dim, optIdx) {
+  if (qState.locked) return;
+  document.querySelectorAll('#opts-grid .opt-card').forEach(c => c.classList.remove('selected','opt-bounce'));
+  card.classList.add('selected','opt-bounce');
+  qState.selectedOpt = dim;
+  qState.answers[qState.currentQ] = { dim, optIdx };
+  qState.locked = true;
+  setTimeout(() => { qState.locked = false; qGoNext(); }, 480);
+}
+
+function qGoNext() {
+  if (!qState.selectedOpt) return;
+  qState.scores[qState.answers[qState.currentQ].dim]++;
+  qState.currentQ++;
+  qUpdateProgress();
+  if (qState.currentQ >= QUIZ_QUESTIONS.length) { qShow('qs-email'); return; }
+  qLoadQ(qState.currentQ);
+  const wrap = document.querySelector('.q-wrap');
+  wrap.style.opacity = '0'; wrap.style.transform = 'translateX(40px)';
+  setTimeout(() => { wrap.style.transition = 'opacity .25s,transform .25s'; wrap.style.opacity = '1'; wrap.style.transform = 'translateX(0)'; setTimeout(() => { wrap.style.transition = ''; }, 300); }, 40);
+}
+
+function qGoBack() {
+  if (qState.currentQ === 0) { goPage('landing'); return; }
+  qState.currentQ--;
+  if (qState.answers[qState.currentQ]) qState.scores[qState.answers[qState.currentQ].dim]--;
+  qState.selectedOpt = qState.answers[qState.currentQ] ? qState.answers[qState.currentQ].dim : null;
+  qLoadQ(qState.currentQ);
+  qUpdateProgress();
+}
+
+function qUpdateProgress() {
+  const frac = qState.currentQ / QUIZ_QUESTIONS.length;
+  const fill = document.getElementById('prog-line-fill');
+  const count = document.getElementById('prog-count');
+  if (fill) fill.style.width = (frac * 100) + '%';
+  if (count) count.textContent = Math.min(qState.currentQ + 1, QUIZ_QUESTIONS.length) + ' / ' + QUIZ_QUESTIONS.length;
+}
+
+// ── EMAIL GATE (required, shown after the last question) ──
+function validateEmailForm() {
+  const name = document.getElementById('em-name').value.trim();
+  const email = document.getElementById('em-email').value.trim();
+  const ok = name.length > 1 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  const btn = document.getElementById('em-submit');
+  btn.style.opacity = ok ? '1' : '.4';
+  btn.style.pointerEvents = ok ? 'auto' : 'none';
+  return ok;
+}
+function submitEmail() {
+  if (!validateEmailForm()) return;
+  localStorage.setItem('dna_name', document.getElementById('em-name').value.trim());
+  localStorage.setItem('dna_email', document.getElementById('em-email').value.trim());
+  runComputing();
+}
+
+function spawnConfetti(x, y, n) {
+  const cols = ['#C8A96A','#DBC48A','#FFFFFF','#8C6E38'];
+  for (let i = 0; i < n; i++) {
+    const d = document.createElement('div');
+    d.className = 'confetti-bit';
+    const ang = Math.random() * Math.PI * 2, dist = 40 + Math.random() * 80;
+    d.style.left = x + 'px'; d.style.top = y + 'px';
+    d.style.setProperty('--dx', (Math.cos(ang) * dist) + 'px');
+    d.style.setProperty('--dy', (Math.sin(ang) * dist - 30) + 'px');
+    d.style.background = cols[i % 4];
+    document.body.appendChild(d);
+    setTimeout(() => d.remove(), 900);
+  }
+}
+function burstConfetti() {
+  for (let k = 0; k < 3; k++) setTimeout(() => spawnConfetti(window.innerWidth / 2, window.innerHeight / 2 - 30, 22), k * 180);
+}
+
+// ── SCORING (4D vector + Euclidean nearest) ───────────────
+function userVector() {
+  return AXES.map(([pos, neg]) => {
+    const p = qState.scores[pos], n = qState.scores[neg], t = p + n;
+    return t ? Math.round((p - n) / t * 100) : 0;
+  });
+}
+function canonicalVector(code) {
+  return AXES.map(([pos], i) => code[i] === pos ? 100 : -100);
+}
+function computeCode() {
+  const uv = userVector();
+  let best = null, bd = Infinity;
+  Object.keys(ARCHETYPES).forEach(code => {
+    const cv = canonicalVector(code);
+    let d = 0; for (let i = 0; i < 4; i++) { const x = uv[i] - cv[i]; d += x * x; }
+    if (d < bd) { bd = d; best = code; }
+  });
+  return best;
+}
+
+// ── REVEAL: strand assembly + slot machine ────────────────
+function runComputing() {
+  qShow('qs-computing');
+  qUpdateProgress();
+  const code = computeCode();
+  currentCode = code;
+  const arch = ARCHETYPES[code];
+
+  const strand = document.getElementById('strand');
+  strand.style.cssText = 'display:flex';
+  strand.innerHTML = '';
+  const N = 11;
+  for (let i = 0; i < N; i++) {
+    const h = 24 + Math.abs(Math.sin(i / N * Math.PI * 2)) * 58;
+    const rung = document.createElement('div');
+    rung.className = 'rung';
+    rung.style.height = h + 'px';
+    rung.style.animationDelay = (i * 0.13) + 's';
+    rung.innerHTML = '<span class="dot"></span><span class="bar"></span><span class="dot"></span>';
+    strand.appendChild(rung);
+  }
+  const slot = document.getElementById('slot-wrap');
+  slot.style.display = 'none';
+  document.getElementById('comp-name').style.opacity = '0';
+
+  setTimeout(() => {
+    strand.style.transition = 'opacity .4s,transform .4s';
+    strand.style.opacity = '0'; strand.style.transform = 'scale(.9)';
+    setTimeout(() => { strand.style.display = 'none'; startSlots(code, arch); }, 420);
+  }, 2000);
+}
+
+function startSlots(code, arch) {
+  const slot = document.getElementById('slot-wrap');
+  slot.style.display = 'flex';
+  const pool = 'VPASTIRK'.split('');
+  const reels = [0,1,2,3].map(i => document.getElementById('reel' + i));
+  reels.forEach(r => r.parentElement.classList.remove('settled'));
+  const spinners = reels.map(r => setInterval(() => { r.textContent = pool[Math.floor(Math.random() * pool.length)]; }, 60));
+  code.split('').forEach((ch, i) => {
+    setTimeout(() => {
+      clearInterval(spinners[i]);
+      reels[i].textContent = ch;
+      reels[i].parentElement.classList.add('settled');
+      spawnConfetti(reels[i].getBoundingClientRect().left + 30, reels[i].getBoundingClientRect().top + 40, 8);
+      if (i === 3) {
+        const ne = document.getElementById('comp-name');
+        ne.textContent = arch ? arch.name : '';
+        ne.style.transition = 'opacity .5s'; ne.style.opacity = '1';
+        burstConfetti();
+        setTimeout(() => goPage('result'), 1500);
+      }
+    }, 700 + i * 480);
+  });
+}
+
+// ── KEYBOARD NAVIGATION ───────────────────────────────────
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('page-quiz').classList.contains('active')) return;
+  if (!document.getElementById('qs-question').classList.contains('active')) return;
+  if (e.key >= '1' && e.key <= '4') {
+    const cards = document.querySelectorAll('#opts-grid .opt-card');
+    if (cards[+e.key - 1]) cards[+e.key - 1].click();
+  } else if (e.key === 'Backspace' || e.key === 'ArrowLeft') {
+    e.preventDefault(); qGoBack();
+  }
+});
+
+// ── RESULT RENDERER ───────────────────────────────────────
+const DIM_LABELS = { V:'Visionary', P:'Pragmatic', A:'Analytical', S:'Spontaneous', T:'Task-focused', I:'Individual', R:'Competitive', K:'Collaborative' };
+const ROLE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>';
+function low(s){ return s ? s.charAt(0).toLowerCase() + s.slice(1).replace(/\.$/, '') : ''; }
+function stripThe(n){ return n.replace(/^The /, ''); }
+function initials(name){ return name.split(' ').filter(Boolean).slice(0,2).map(w => w[0]).join('').toUpperCase(); }
+function buildOverview(arch, code){
+  const s = arch.strengths;
+  return `${arch.name} (${code}). ${arch.tagline} At your best, your edge comes from ${low(s[0])}, ${low(s[1])} and ${low(s[2])}. You plan by ${low(arch.planning)}, and you create value through how you innovate: ${low(arch.innovation)}. Knowing this is the first step to building a team that complements you instead of competing with you.`;
+}
+function buildInsight(arch, code, compat){
+  const partner = (compat.top && compat.top[0]) ? ARCHETYPES[compat.top[0]] : null;
+  return [
+    `The ${stripThe(arch.name)} archetype shows that long-term success is not only about the idea, but about how you naturally operate: you ${low(arch.negotiation)}.`,
+    `Your biggest leverage is doubling down on ${low(arch.strengths[0])}, while staying honest about your blind spot of ${low(arch.blindSpots[0])}.`,
+    partner ? `Pairing with the ${stripThe(partner.name)} (${compat.top[0]}) covers what you are not wired for, and is usually where your fastest growth comes from.` : ''
+  ].filter(Boolean);
+}
+function contrastCodes(code){
+  const cv = canonicalVector(code);
+  return Object.keys(ARCHETYPES).map(c => {
+    const v = canonicalVector(c); let d = 0; for (let i = 0; i < 4; i++){ const x = v[i] - cv[i]; d += x * x; }
+    return { c, d };
+  }).filter(o => o.c !== code).sort((a, b) => b.d - a.d).slice(0, 3).map(o => o.c);
+}
+
+function renderResult(code) {
+  const arch = ARCHETYPES[code] || ARCHETYPES['VATR'];
+  const compat = COMPATIBILITY[code] || { top: [], rationale: '' };
+
+  document.getElementById('r-code').textContent = code;
+  document.getElementById('r-name').textContent = arch.name;
+  document.getElementById('r-tagline').textContent = arch.tagline;
+  document.getElementById('sticky-code').textContent = code;
+  document.getElementById('sticky-name').textContent = arch.name;
+
+  // Hero extras
+  const qh = document.getElementById('r-quote-hero'); if (qh) qh.textContent = arch.quote;
+  const tagsEl = document.getElementById('r-tags');
+  if (tagsEl) tagsEl.innerHTML = (arch.tags || []).map(t => `<span class="rh-tag">${t}</span>`).join('');
+  const hero = document.getElementById('reveal-hero');
+  if (hero && arch.accent) hero.style.setProperty('--rh-accent', hexToRgba(arch.accent, 0.28));
+
+  // Shareable card image (per-archetype PNG)
+  const cardImg = document.getElementById('r-card-img');
+  if (cardImg) { const p = document.querySelector('#img-pool img[data-code="' + code + '"]'); cardImg.src = p ? p.src : 'cards/' + code + '.jpg'; }
+
+  const specKeys = Object.keys(arch.spectrum);
+
+  // Overview
+  const ov = document.getElementById('r-overview'); if (ov) ov.textContent = buildOverview(arch, code);
+
+  // Result spectrum
+  document.getElementById('r-spectrum').innerHTML = specKeys.map(k =>
+    `<div class="spec-col"><div class="spec-letter">${k}</div><div style="text-align:center"><div class="spec-pct">${arch.spectrum[k]}%</div><div class="spec-bar-w"><div class="spec-bar-f" style="width:${arch.spectrum[k]}%"></div></div></div><div class="spec-lbl">${DIM_LABELS[k] || k}</div></div>`
+  ).join('');
+
+  // Strengths & blind spots
+  document.getElementById('r-strengths').innerHTML = arch.strengths.map(s => `<li>${s}</li>`).join('');
+  document.getElementById('r-blindspots').innerHTML = arch.blindSpots.map(s => `<li>${s}</li>`).join('');
+
+  // Styles
+  document.getElementById('r-styles').innerHTML = `
+    <div class="style-row"><div class="style-lbl">Planning</div><div class="style-txt">${arch.planning}</div></div>
+    <div class="style-row"><div class="style-lbl">Negotiation</div><div class="style-txt">${arch.negotiation}</div></div>
+    <div class="style-row"><div class="style-lbl">Innovation</div><div class="style-txt">${arch.innovation}</div></div>`;
+
+  // Recommended roles
+  const rolesEl = document.getElementById('r-roles');
+  if (rolesEl) rolesEl.innerHTML = (arch.roles || []).map(r =>
+    `<div class="role-card"><div class="role-ic">${ROLE_ICON}</div><div><div class="role-name">${r}</div></div></div>`).join('');
+
+  // Collabs
+  document.getElementById('r-rationale').textContent = compat.rationale;
+  document.getElementById('r-collabs').innerHTML = (compat.top || []).map(c => {
+    const a = ARCHETYPES[c]; return `<div class="collab-card" onclick="renderResult('${c}');window.scrollTo(0,0)"><div class="collab-code">${c}</div><div class="collab-name">${a ? a.name : c}</div></div>`;
+  }).join('');
+
+  // Contrast types
+  const contrastEl = document.getElementById('r-contrast');
+  if (contrastEl) contrastEl.innerHTML = contrastCodes(code).map(c => {
+    const a = ARCHETYPES[c]; return `<div class="collab-card" onclick="renderResult('${c}');window.scrollTo(0,0)"><div class="collab-code">${c}</div><div class="collab-name">${a ? a.name : c}</div></div>`;
+  }).join('');
+
+  // Inspirational figures
+  const figEl = document.getElementById('r-figures');
+  if (figEl) figEl.innerHTML = (arch.similar || []).map(f =>
+    `<div class="figure-card"><div class="figure-av">${initials(f.name)}</div><div><div class="figure-name">${f.name}</div><div class="figure-role">${f.role}</div></div></div>`).join('');
+
+  // Insights
+  const insEl = document.getElementById('r-insight');
+  if (insEl) insEl.innerHTML = buildInsight(arch, code, compat).map(p => `<p>${p}</p>`).join('');
+
+  // Playbook
+  ['d30','d60','d90'].forEach(k => {
+    document.getElementById('tab-' + k).innerHTML = (arch[k] || []).map((item,i) =>
+      `<div class="play-item"><span class="play-num">0${i+1}</span><span>${item}</span></div>`).join('');
+  });
+
+  // Share links
+  const url = 'https://entrepreneurdna.id/';
+  const txt = `I just discovered I'm "${arch.name}" (${code}) on Entrepreneur DNA! 🧬 Take the 4-min test → ${url}`;
+  const waTxt = encodeURIComponent(txt);
+  const twTxt = encodeURIComponent(`I'm "${arch.name}", ${code} on Entrepreneur DNA! 🧬 What's your founder archetype?`);
+  const liUrl = encodeURIComponent(url);
+  function openShare(url) { window.open(url, '_blank'); }
+  ['btn-wa','btn-wa2','sticky-wa'].forEach(id => { const el = document.getElementById(id); if (el) el.onclick = () => openShare(`https://api.whatsapp.com/send?text=${waTxt}`); });
+  ['btn-tw','btn-tw2','sticky-tw'].forEach(id => { const el = document.getElementById(id); if (el) el.onclick = () => openShare(`https://twitter.com/intent/tweet?text=${twTxt}&url=${encodeURIComponent(url)}`); });
+  ['btn-li'].forEach(id => { const el = document.getElementById(id); if (el) el.onclick = () => openShare(`https://www.linkedin.com/sharing/share-offsite/?url=${liUrl}`); });
+}
+
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-' + id).classList.add('active');
+}
+
+function downloadCard() {
+  const p = document.querySelector('#img-pool img[data-code="' + currentCode + '"]');
+  const src = p ? p.src : 'cards/' + currentCode + '.jpg';
+  const link = document.createElement('a');
+  link.href = src;
+  link.download = 'entrepreneur-dna-' + currentCode + '.png';
+  document.body.appendChild(link); link.click(); link.remove();
+}
+
+// Sticky bar
+window.addEventListener('scroll', () => {
+  const bar = document.getElementById('sticky-share');
+  if (document.getElementById('page-result').classList.contains('active')) {
+    bar.classList.toggle('visible', window.scrollY > 400);
+  } else { bar.classList.remove('visible'); }
+}, { passive: true });
+
+// ── BUILD LANDING ARCH GRID ───────────────────────────────
+const TAGS = { VATR:'Architect of timeless empires', VATK:'Builder of collaborative networks', VAIR:'The leader who moves markets', VAIK:'The catalyst who ignites communities', VSTR:'The player who rewrites the rules', VSTK:'Architect of tomorrow\'s platform', VSIR:'The face of an industry revolution', VSIK:'The mission-driven tribe leader', PATR:'The keeper of the business machine', PATK:'Master of strategic alliances', PAIR:'The true champion of customers', PAIK:'Conductor of harmonious teams', PSTR:'Fast and precise market striker', PSTK:'Builder of smart business models', PSIR:'The passionate niche fighter', PSIK:'Bringer of extraordinary opportunities' };
+const archGrid = document.getElementById('arch-grid-lp');
+Object.keys(ARCHETYPES).forEach(code => {
+  const a = ARCHETYPES[code];
+  const tile = document.createElement('div');
+  tile.className = 'arch-tile';
+  tile.innerHTML = `<div class="arch-code">${code}</div><div class="arch-nm">${a.name}</div><div class="arch-sub">${TAGS[code] || ''}</div>`;
+  tile.onclick = () => { currentCode = code; goPage('result'); };
+  archGrid.appendChild(tile);
+});
+
+// Default result render
+renderResult('VATR');
+
+// Deep-link: #quiz starts the quiz; #CODE (e.g. #VSIR) opens that archetype's result card
+function handleDeepLink() {
+  const raw = (location.hash || '').replace('#', '').replace(/^result[-/]/i, '').toUpperCase();
+  if (location.hash === '#quiz') { startTest(); return; }
+  if (raw && ARCHETYPES[raw]) { currentCode = raw; goPage('result'); }
+}
+handleDeepLink();
+window.addEventListener('hashchange', handleDeepLink);
+</script>
+</body>
+</html>

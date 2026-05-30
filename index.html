@@ -1,0 +1,653 @@
+<!-- @dsCard group="Components" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+<template id="__bundler_thumbnail">
+<svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="800" fill="#080808"/>
+  <g fill="none" stroke="#C8A96A" stroke-width="2.5" stroke-linecap="round" opacity="0.7">
+    <path d="M480 120 Q720 220 480 320 Q720 420 480 520 Q720 620 480 720"/>
+    <path d="M720 120 Q480 220 720 320 Q480 420 720 520 Q480 620 720 720"/>
+  </g>
+  <g fill="#C8A96A" opacity="0.6">
+    <circle cx="520" cy="200" r="7"/><circle cx="680" cy="200" r="7"/>
+    <circle cx="540" cy="320" r="7"/><circle cx="660" cy="320" r="7"/>
+    <circle cx="520" cy="440" r="7"/><circle cx="680" cy="440" r="7"/>
+    <circle cx="540" cy="560" r="7"/><circle cx="660" cy="560" r="7"/>
+  </g>
+  <text x="600" y="90" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="22" fill="#C8A96A" letter-spacing="10" opacity="0.9">ENTREPRENEUR DNA</text>
+  <text x="600" y="760" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="rgba(200,169,106,0.5)" letter-spacing="4">Decode the founder you actually are</text>
+</svg>
+</template>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entrepreneur DNA - Decode the founder you actually are</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080808;--bg2:#0F0F0F;--bg3:#161616;--bg4:#222;
+  --gold:#C8A96A;--gold-l:#DBC48A;--gold-d:#8C6E38;
+  --white:#FFFFFF;--muted:rgba(255,255,255,0.52);--dim:rgba(255,255,255,0.22);
+  --border:rgba(255,255,255,0.07);--border-g:rgba(200,169,106,0.25);
+  --head:'Montserrat',system-ui,sans-serif;--body:'Poppins',system-ui,sans-serif;
+  --r:14px;--r-lg:20px;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--bg);color:var(--white);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(1.5rem,5vw,4rem);height:64px;background:rgba(8,8,8,0.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:var(--head);font-weight:800;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--white);text-decoration:none;cursor:pointer}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;align-items:center;gap:2rem}
+.nav-link{font-family:var(--body);font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;transition:color .2s;cursor:pointer;background:none;border:none}
+.nav-link:hover{color:var(--white)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:11px 26px;border:none;cursor:pointer;transition:all .2s;text-decoration:none}
+.btn-gold{background:var(--gold);color:#080808}
+.btn-gold:hover{background:var(--gold-l);transform:translateY(-1px)}
+.btn-outline{background:transparent;color:var(--white);border:1.5px solid var(--border-g)}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.btn-lg{padding:15px 40px;font-size:14px}
+.eyebrow{font-family:var(--body);font-size:10.5px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+
+/* ── HERO ──────────────────────────────────────────────────── */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:3rem;padding:80px clamp(2rem,6vw,6rem) 4rem;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 80% at 0% 50%,rgba(200,169,106,.07),transparent 60%);pointer-events:none}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:52px 52px;mask-image:radial-gradient(ellipse 60% 80% at 20% 50%,black 30%,transparent 100%);pointer-events:none}
+.hero-left{}
+.hero-kicker{display:flex;align-items:center;gap:.75rem;margin-bottom:1.8rem}
+.hero-kicker::before{content:'';width:28px;height:1px;background:var(--gold);opacity:.6}
+.hero-h1{font-family:var(--head);font-weight:900;font-size:clamp(3rem,6.5vw,6rem);line-height:.92;letter-spacing:-.04em;margin-bottom:1.5rem}
+.hero-h1 em{font-style:italic;color:var(--gold)}
+.hero-sub{font-size:clamp(.95rem,1.5vw,1.1rem);line-height:1.75;color:var(--muted);max-width:480px;margin-bottom:2.5rem}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3rem}
+.hero-stats{display:flex;gap:2rem;flex-wrap:wrap}
+.stat-col{text-align:left}
+.stat-n{font-family:var(--head);font-weight:900;font-size:1.8rem;color:var(--gold);letter-spacing:-.03em;line-height:1}
+.stat-l{font-size:10px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase;margin-top:.2rem}
+.hero-right{position:relative;display:flex;align-items:center;justify-content:center}
+
+/* Hero DNA Helix Visual */
+.helix-visual{position:relative;width:100%;max-width:520px;aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+.helix-ring{position:absolute;border-radius:50%;border:1px solid rgba(200,169,106,0.12);animation:pulse-ring 4s ease-in-out infinite}
+.helix-ring:nth-child(1){width:90%;height:90%;animation-delay:0s}
+.helix-ring:nth-child(2){width:70%;height:70%;animation-delay:.8s;border-color:rgba(200,169,106,.18)}
+.helix-ring:nth-child(3){width:50%;height:50%;animation-delay:1.6s;border-color:rgba(200,169,106,.28)}
+@keyframes pulse-ring{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.04);opacity:1}}
+.helix-center{width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(200,169,106,.2),rgba(200,169,106,.04));border:1.5px solid var(--border-g);display:flex;align-items:center;justify-content:center;position:relative;z-index:2}
+.helix-code{font-family:var(--head);font-weight:900;font-size:1.4rem;letter-spacing:.3em;color:var(--gold);text-align:center}
+.helix-sub{font-family:var(--body);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:.3rem}
+.helix-dots{position:absolute;inset:0}
+.helix-dot{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--gold);opacity:.7;animation:orbit-dot 8s linear infinite}
+@keyframes orbit-dot{0%{transform:rotate(0deg) translateX(200px) rotate(0deg)}100%{transform:rotate(360deg) translateX(200px) rotate(-360deg)}}
+.helix-dot:nth-child(2){animation-delay:-2.67s}
+.helix-dot:nth-child(3){animation-delay:-5.33s}
+
+/* ── SPOTLIGHT ─────────────────────────────────────────────── */
+.spotlight{padding:clamp(4rem,10vw,7rem) 0;background:var(--bg2);border-top:1px solid var(--border)}
+.spotlight-head{text-align:center;padding:0 clamp(1.5rem,5vw,5rem);margin-bottom:3rem}
+.section-title{font-family:var(--head);font-weight:900;font-size:clamp(2rem,5vw,3.5rem);letter-spacing:-.035em;line-height:1;margin-bottom:1rem}
+.section-sub{font-size:clamp(.9rem,1.4vw,1rem);color:var(--muted);max-width:500px;margin:0 auto;line-height:1.7}
+
+/* ── COVERFLOW ─────────────────────────────────────────────── */
+.cf-stage{position:relative;height:520px;display:flex;align-items:center;justify-content:center;overflow:hidden;perspective:1600px;margin-top:1rem}
+.cf-track{position:relative;width:100%;height:100%;transform-style:preserve-3d}
+.cf-card{position:absolute;top:50%;left:50%;width:300px;height:420px;margin:-210px 0 0 -150px;border-radius:20px;overflow:hidden;background:linear-gradient(160deg,#161616,#0b0b0b);border:1px solid rgba(255,255,255,.08);transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .55s,box-shadow .55s;cursor:pointer;will-change:transform}
+.cf-top{display:flex;justify-content:space-between;font-family:var(--head);font-weight:700;font-size:11px;letter-spacing:.22em;color:var(--muted);padding:1.1rem 1.2rem}
+.cf-glyph{position:absolute;top:42%;left:0;right:0;text-align:center;transform:translateY(-50%);font-family:var(--head);font-weight:900;font-size:4.2rem;letter-spacing:.04em;color:var(--gold);opacity:.92}
+.cf-info{position:absolute;bottom:0;left:0;right:0;padding:1.2rem 1.3rem;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.cf-name{font-family:var(--head);font-weight:800;font-size:1.15rem;line-height:1.15;margin-bottom:.3rem}
+.cf-sub{font-size:11px;color:var(--muted);line-height:1.4;margin-bottom:.7rem}
+.cf-person{font-family:var(--head);font-weight:700;font-size:9px;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+.cf-card.is-center{border-color:var(--border-g);box-shadow:0 30px 80px -20px rgba(0,0,0,.85),0 0 0 1px rgba(200,169,106,.25),0 0 70px -12px rgba(200,169,106,.35)}
+.cf-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:30;width:46px;height:46px;border-radius:50%;border:1px solid var(--border-g);background:rgba(8,8,8,.55);backdrop-filter:blur(8px);color:var(--gold);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.cf-nav:hover{background:var(--gold);color:#080808;border-color:var(--gold)}
+.cf-prev{left:clamp(1rem,4vw,3rem)}.cf-next{right:clamp(1rem,4vw,3rem)}
+.cf-caption{text-align:center;margin-top:2rem;padding:0 1.5rem;min-height:130px}
+.cf-cap-name{font-family:var(--head);font-weight:900;font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:-.03em;margin-bottom:.5rem}
+.cf-cap-id{font-family:var(--head);font-weight:700;font-size:14px;letter-spacing:.04em;color:var(--gold);margin-bottom:.8rem}
+.cf-cap-tag{font-size:14px;color:var(--muted);max-width:520px;margin:0 auto;line-height:1.65}
+.cf-browse{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.75rem;font-family:var(--head);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);background:none;border:none;cursor:pointer;transition:color .2s}
+.cf-browse:hover{color:var(--gold)}
+
+/* ── VIDEO SECTION ─────────────────────────────────────────── */
+.video-section{padding:clamp(4rem,9vw,6.5rem) clamp(2rem,6vw,6rem);max-width:1200px;margin:0 auto}
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--border);background:linear-gradient(160deg,#101010,#080808);box-shadow:0 40px 100px -30px rgba(0,0,0,.8);margin-top:2.5rem}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;text-align:center}
+.video-ph .play{width:74px;height:74px;border-radius:50%;border:1.5px solid var(--border-g);display:flex;align-items:center;justify-content:center;color:var(--gold);transition:all .3s}
+.video-ph:hover .play{background:var(--gold);color:#080808;transform:scale(1.05)}
+.video-ph .lbl{font-family:var(--head);font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.video-bg-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,black 20%,transparent 75%)}
+
+/* ── ECOSYSTEM SECTION ─────────────────────────────────────── */
+.eco-section{padding:clamp(4rem,10vw,7rem) clamp(2rem,6vw,6rem);max-width:1200px;margin:0 auto}
+.eco-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;margin-top:3rem}
+.eco-card{background:var(--bg2);padding:2rem 1.5rem;transition:background .2s}
+.eco-card:hover{background:rgba(200,169,106,.05)}
+.eco-ic{width:42px;height:42px;border-radius:11px;background:rgba(200,169,106,.08);border:1px solid var(--border-g);display:flex;align-items:center;justify-content:center;color:var(--gold);margin-bottom:1rem}
+.eco-ic svg{width:22px;height:22px}
+.eco-t{font-family:var(--head);font-weight:800;font-size:1rem;margin-bottom:.5rem}
+.eco-d{font-size:12.5px;color:var(--muted);line-height:1.6}
+.svg-ic{width:2rem;height:2rem;color:var(--gold)}
+.svg-ic svg{width:100%;height:100%}
+@media(max-width:900px){.eco-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.eco-grid{grid-template-columns:1fr}.cf-stage{height:440px}.cf-card{width:240px;height:340px;margin:-170px 0 0 -120px}.cf-glyph{font-size:3.2rem}}
+
+/* ── 4 DIMENSIONS ──────────────────────────────────────────── */
+.dims-section{padding:clamp(4rem,10vw,7rem) clamp(2rem,6vw,6rem);max-width:1200px;margin:0 auto}
+.dims-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;margin-top:3rem}
+.dim-card{background:var(--bg2);padding:2.5rem;position:relative;overflow:hidden}
+.dim-card::before{content:'';position:absolute;top:-40px;right:-40px;width:150px;height:150px;border-radius:50%;background:rgba(200,169,106,.04);pointer-events:none}
+.dim-num{font-family:var(--head);font-weight:900;font-size:4rem;color:rgba(200,169,106,.08);letter-spacing:-.05em;line-height:1;position:absolute;top:.5rem;right:1rem}
+.dim-icon{font-size:2rem;margin-bottom:1rem}
+.dim-axis{font-family:var(--body);font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem}
+.dim-title{font-family:var(--head);font-weight:800;font-size:1.3rem;letter-spacing:-.02em;margin-bottom:.6rem}
+.dim-desc{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:1rem}
+.dim-poles{display:flex;gap:.5rem;flex-wrap:wrap}
+.dim-pole{font-size:11px;font-weight:600;padding:4px 12px;border-radius:999px;background:rgba(200,169,106,.08);color:var(--gold);border:1px solid var(--border-g)}
+
+/* ── MATRIX PREVIEW ────────────────────────────────────────── */
+.matrix-section{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:clamp(4rem,10vw,7rem) clamp(2rem,6vw,6rem)}
+.matrix-wrap{max-width:900px;margin:3rem auto 0}
+.matrix-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
+.m-cell{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:.75rem .6rem;text-align:center;cursor:pointer;transition:all .2s;text-decoration:none;display:block}
+.m-cell:hover{border-color:var(--border-g);background:rgba(200,169,106,.06);transform:scale(1.05)}
+.m-cell-code{font-family:var(--head);font-weight:900;font-size:1rem;color:var(--gold);letter-spacing:.06em}
+.m-cell-name{font-size:9px;color:var(--muted);margin-top:.2rem;line-height:1.3}
+
+/* ── WHAT YOU GET ──────────────────────────────────────────── */
+.what-section{padding:clamp(4rem,10vw,7rem) clamp(2rem,6vw,6rem);max-width:1200px;margin:0 auto}
+.what-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;margin-top:3rem}
+.what-card{background:var(--bg2);padding:2.5rem}
+.what-icon{font-size:2rem;margin-bottom:1rem}
+.what-title{font-family:var(--head);font-weight:800;font-size:1.05rem;letter-spacing:-.01em;margin-bottom:.6rem}
+.what-desc{font-size:13px;color:var(--muted);line-height:1.7}
+
+/* ── FAQ ───────────────────────────────────────────────────── */
+.faq-section{padding:clamp(4rem,10vw,7rem) clamp(2rem,6vw,6rem);max-width:800px;margin:0 auto}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-q{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0;cursor:pointer;font-family:var(--head);font-weight:700;font-size:15px;color:var(--white);transition:color .2s;gap:1rem}
+.faq-q:hover{color:var(--gold)}
+.faq-q .icon{color:var(--gold);font-size:16px;transition:transform .3s;flex-shrink:0}
+.faq-q.open .icon{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.faq-a.open{max-height:300px}
+.faq-a-inner{padding:0 0 1.25rem;font-size:14px;color:var(--muted);line-height:1.75}
+
+/* ── CTA ───────────────────────────────────────────────────── */
+.cta-section{text-align:center;padding:clamp(5rem,12vw,9rem) clamp(2rem,6vw,6rem);position:relative;overflow:hidden}
+.cta-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 50%,rgba(200,169,106,.07),transparent 70%);pointer-events:none}
+.cta-big{font-family:var(--head);font-weight:900;font-size:clamp(5rem,18vw,12rem);letter-spacing:-.06em;line-height:.85;color:transparent;background:linear-gradient(135deg,rgba(200,169,106,.14),rgba(200,169,106,.03));-webkit-background-clip:text;background-clip:text;user-select:none;margin-bottom:-1rem}
+
+/* ── FOOTER ────────────────────────────────────────────────── */
+footer{border-top:1px solid var(--border);padding:2.5rem clamp(2rem,6vw,6rem);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.footer-logo{font-family:var(--head);font-weight:800;font-size:14px;letter-spacing:.1em;text-transform:uppercase}
+.footer-logo span{color:var(--gold)}
+.footer-links{display:flex;gap:1.5rem}
+.footer-links a{font-size:12px;color:var(--dim);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--white)}
+.footer-copy{font-size:12px;color:var(--dim)}
+
+/* FADE IN */
+.fade-up{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.fade-up.visible{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;min-height:auto;padding-top:100px;text-align:center}
+  .hero-kicker{justify-content:center}
+  .hero-sub{margin:0 auto 2rem}
+  .hero-cta{justify-content:center}
+  .hero-stats{justify-content:center}
+  .hero-right{display:none}
+  .dims-grid{grid-template-columns:1fr}
+  .what-grid{grid-template-columns:1fr}
+  .matrix-grid{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:600px){
+  .matrix-grid{grid-template-columns:repeat(2,1fr)}
+  .arch-card{flex:0 0 260px;height:440px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#" class="nav-logo">ENTREPRENEUR <span>DNA</span></a>
+  <div class="nav-links">
+    <button class="nav-link" onclick="document.getElementById('archetypes').scrollIntoView({behavior:'smooth'})">Archetypes</button>
+    <button class="nav-link" onclick="document.getElementById('dimensions').scrollIntoView({behavior:'smooth'})">Framework</button>
+    <a href="app.html#quiz" class="btn btn-gold">Take the Test</a>
+  </div>
+</nav>
+
+<!-- ── HERO ──────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-left">
+    <div class="hero-kicker"><span class="eyebrow">Entrepreneur DNA</span></div>
+    <h1 class="hero-h1">Decode the<br>founder you<br><em>actually are.</em></h1>
+    <p class="hero-sub">16 archetypes. 4 spectrums. One personalised blueprint for how you build - and who builds best beside you.</p>
+    <div class="hero-cta">
+      <a href="app.html#quiz" class="btn btn-gold btn-lg">Discover Your DNA &nbsp;→</a>
+      <button class="btn btn-outline btn-lg" onclick="document.getElementById('archetypes').scrollIntoView({behavior:'smooth'})">See the Archetypes</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-col"><div class="stat-n">16</div><div class="stat-l">Archetypes</div></div>
+      <div class="stat-col"><div class="stat-n">4</div><div class="stat-l">Dimensions</div></div>
+      <div class="stat-col"><div class="stat-n">4 min</div><div class="stat-l">To complete</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="helix-visual">
+      <div class="helix-ring"></div>
+      <div class="helix-ring"></div>
+      <div class="helix-ring"></div>
+      <div class="helix-center">
+        <div>
+          <div class="helix-code" id="hero-code">VATR</div>
+          <div class="helix-sub">archetype</div>
+        </div>
+      </div>
+      <div class="helix-dots">
+        <div class="helix-dot"></div>
+        <div class="helix-dot"></div>
+        <div class="helix-dot"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── VIDEO ─────────────────────────────────────────────────── -->
+<section class="video-section">
+  <div class="fade-up" style="text-align:center">
+    <div class="eyebrow" style="margin-bottom:1rem">Watch</div>
+    <h2 class="section-title">See your DNA come to life</h2>
+    <p class="section-sub" style="margin-top:1rem">A two-minute look at the sixteen founder archetypes and how the test decodes yours.</p>
+  </div>
+  <div class="video-frame fade-up">
+    <div class="video-bg-grid"></div>
+    <div class="video-ph">
+      <div class="play">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
+      </div>
+      <div class="lbl">Video coming soon</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ARCHETYPE SPOTLIGHT ────────────────────────────────────── -->
+<section class="spotlight" id="archetypes">
+  <div class="spotlight-head fade-up">
+    <div class="eyebrow" style="margin-bottom:1rem">The 16 archetypes</div>
+    <h2 class="section-title">Sixteen archetypes. <em style="font-style:italic;color:var(--gold)">One of them is you.</em></h2>
+    <p class="section-sub">Scroll through the founders. The one that makes you stop is probably the one you're closest to.</p>
+  </div>
+  <div class="cf-stage">
+    <button class="cf-nav cf-prev" aria-label="Previous">‹</button>
+    <div class="cf-track" id="cf-track"></div>
+    <button class="cf-nav cf-next" aria-label="Next">›</button>
+  </div>
+  <div class="cf-caption">
+    <div class="cf-cap-name" id="cf-cap-name"></div>
+    <div class="cf-cap-id" id="cf-cap-id"></div>
+    <div class="cf-cap-tag" id="cf-cap-tag"></div>
+    <button class="cf-browse" onclick="document.getElementById('browse').scrollIntoView({behavior:'smooth'})">Browse all sixteen ↓</button>
+  </div>
+</section>
+
+<!-- ── 4 DIMENSIONS ──────────────────────────────────────────── -->
+<section id="dimensions">
+  <div class="dims-section">
+    <div class="fade-up" style="text-align:center">
+      <div class="eyebrow" style="margin-bottom:1rem">The Framework</div>
+      <h2 class="section-title">4 dimensions that<br>define every founder</h2>
+      <p class="section-sub" style="margin-top:1rem">Your DNA code is determined by where you fall on each of these four spectrums.</p>
+    </div>
+    <div class="dims-grid fade-up">
+      <div class="dim-card">
+        <div class="dim-num">01</div>
+        <div class="dim-icon svg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path></svg></div>
+        <div class="dim-axis">Dimension 1 - Vision Horizon</div>
+        <div class="dim-title">Visionary vs Pragmatic</div>
+        <div class="dim-desc">Do you build for a 10-year horizon that reshapes industries, or do you lock in relentlessly on what moves the needle right now?</div>
+        <div class="dim-poles"><span class="dim-pole">V - Visionary</span><span class="dim-pole">P - Pragmatic</span></div>
+      </div>
+      <div class="dim-card">
+        <div class="dim-num">02</div>
+        <div class="dim-icon svg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="20" x2="6" y2="14"></line><line x1="12" y1="20" x2="12" y2="9"></line><line x1="18" y1="20" x2="18" y2="4"></line></svg></div>
+        <div class="dim-axis">Dimension 2 - Decision Style</div>
+        <div class="dim-title">Analytical vs Spontaneous</div>
+        <div class="dim-desc">Do you rely on data, research and frameworks to de-risk every move - or your gut, pattern recognition and speed?</div>
+        <div class="dim-poles"><span class="dim-pole">A - Analytical</span><span class="dim-pole">S - Spontaneous</span></div>
+      </div>
+      <div class="dim-card">
+        <div class="dim-num">03</div>
+        <div class="dim-icon svg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5" fill="currentColor"></circle></svg></div>
+        <div class="dim-axis">Dimension 3 - Execution Mode</div>
+        <div class="dim-title">Task-Focused vs Individual</div>
+        <div class="dim-desc">Do you optimise for systems, metrics and structured deliverables - or for people, culture and deep human connection?</div>
+        <div class="dim-poles"><span class="dim-pole">T - Task-Focused</span><span class="dim-pole">I - Individual</span></div>
+      </div>
+      <div class="dim-card">
+        <div class="dim-num">04</div>
+        <div class="dim-icon svg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg></div>
+        <div class="dim-axis">Dimension 4 - Market Stance</div>
+        <div class="dim-title">Competitive vs Collaborative</div>
+        <div class="dim-desc">Do you win by outmaneuvering and outcompeting rivals - or by building alliances and ecosystems that multiply everyone's power?</div>
+        <div class="dim-poles"><span class="dim-pole">R - Competitive</span><span class="dim-pole">K - Collaborative</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 4×4 MATRIX ─────────────────────────────────────────────── -->
+<section class="matrix-section" id="browse">
+  <div style="text-align:center" class="fade-up">
+    <div class="eyebrow" style="margin-bottom:1rem">Browse all sixteen</div>
+    <h2 class="section-title">All 16 archetypes, mapped</h2>
+    <p class="section-sub" style="margin-top:1rem">Tap any archetype to take the test and find your match.</p>
+  </div>
+  <div class="matrix-wrap fade-up">
+    <div class="matrix-grid" id="matrix-grid"></div>
+  </div>
+</section>
+
+<!-- ── WHAT YOU GET ─────────────────────────────────────────────── -->
+<section>
+  <div class="what-section fade-up">
+    <div style="text-align:center">
+      <div class="eyebrow" style="margin-bottom:1rem">What You'll Receive</div>
+      <h2 class="section-title">More than a personality test</h2>
+    </div>
+    <div class="what-grid">
+      <div class="what-card">
+        <div class="what-icon svg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="M7 16c0-1.5 1-2.5 2-2.5s2 1 2 2.5"></path><line x1="14" y1="9" x2="18" y2="9"></line><line x1="14" y1="13" x2="18" y2="13"></line></svg></div>
+        <div class="what-title">Your Shareable DNA Card</div>
+        <div class="what-desc">A beautifully designed card with your archetype, spectrum scores, and strengths. Download and share it across every platform.</div>
+      </div>
+      <div class="what-card">
+        <div class="what-icon svg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"></rect><line x1="9" y1="8" x2="15" y2="8"></line><line x1="9" y1="12" x2="15" y2="12"></line><line x1="9" y1="16" x2="13" y2="16"></line></svg></div>
+        <div class="what-title">90-Day Action Playbook</div>
+        <div class="what-desc">A personalised 30/60/90-day plan tuned to your exact archetype and founder stage. Turn self-knowledge into momentum.</div>
+      </div>
+      <div class="what-card">
+        <div class="what-icon svg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"></circle><circle cx="17" cy="9" r="2.5"></circle><path d="M2 21v-1a6 6 0 0 1 12 0v1"></path><path d="M15 14a5 5 0 0 1 6 5v1"></path></svg></div>
+        <div class="what-title">Co-Founder Matches</div>
+        <div class="what-desc">Your top 3 archetype pairings with rationale. Know exactly who completes you - and where the friction will come from before it does.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ ─────────────────────────────────────────────────────── -->
+<section class="faq-section fade-up">
+  <div style="text-align:center;margin-bottom:3rem">
+    <div class="eyebrow" style="margin-bottom:1rem">Common Questions</div>
+    <h2 class="section-title" style="font-size:clamp(1.8rem,4vw,2.8rem)">Got questions?</h2>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)"><span>How is this different from MBTI or DISC?</span><span class="icon">+</span></div>
+    <div class="faq-a"><div class="faq-a-inner">Entrepreneur DNA is built specifically for founders - not employees, not managers. The 4 dimensions (Vision, Decision Style, Execution Mode, Market Stance) are drawn from patterns observed in effective operators. It gives you a founder-specific identity, blind spots, and a co-founder compatibility map - not a generic personality label.</div></div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)"><span>How accurate is the result?</span><span class="icon">+</span></div>
+    <div class="faq-a"><div class="faq-a-inner">The 12 questions are behavior-based forced choices - designed to reveal your default operating style, not your ideal self. The more honestly you answer, the more actionable the result. Each archetype is validated against founder patterns across a range of industries and stages.</div></div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)"><span>Can my result change over time?</span><span class="icon">+</span></div>
+    <div class="faq-a"><div class="faq-a-inner">Yes. Your dominant style can shift as you grow - especially when you move between stages (from validation to scaling, for example). We recommend retaking the test annually or after a major transition. The 90-day playbook adapts to your current stage.</div></div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)"><span>How do I use this with a co-founder or team?</span><span class="icon">+</span></div>
+    <div class="faq-a"><div class="faq-a-inner">Have everyone take the test and share their 4-letter DNA code. The result page shows your top 3 compatible archetypes, plus a detailed breakdown of where friction is most likely to arise. You can click any collaborator archetype to see their full profile.</div></div>
+  </div>
+</section>
+
+<!-- ── ECOSYSTEM ─────────────────────────────────────────────── -->
+<section class="eco-section">
+  <div class="fade-up" style="text-align:center">
+    <div class="eyebrow" style="margin-bottom:1rem">After the test</div>
+    <h2 class="section-title">Join the <em style="font-style:italic;color:var(--gold)">ecosystem.</em></h2>
+    <p class="section-sub" style="margin-top:1rem">The test is the front door. Here's how founders keep going.</p>
+  </div>
+  <div class="eco-grid fade-up">
+    <div class="eco-card">
+      <div class="eco-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7z"></path><path d="M12 22V12"></path><path d="m3 7 9 5 9-5"></path></svg></div>
+      <div class="eco-t">Book a mentor</div>
+      <div class="eco-d">Get matched with an operator who has built through your archetype's blind spots.</div>
+    </div>
+    <div class="eco-card">
+      <div class="eco-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle></svg></div>
+      <div class="eco-t">Join the circle</div>
+      <div class="eco-d">A community of founders, grouped by DNA, trading playbooks that actually fit how they build.</div>
+    </div>
+    <div class="eco-card">
+      <div class="eco-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"></circle><circle cx="17" cy="9" r="2.5"></circle><path d="M3 21v-1a6 6 0 0 1 12 0v1"></path><path d="M16 14a5 5 0 0 1 5 5v2"></path></svg></div>
+      <div class="eco-t">Co-founder match</div>
+      <div class="eco-d">Find the archetype that completes you, then meet real founders who fit the profile.</div>
+    </div>
+    <div class="eco-card">
+      <div class="eco-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><rect x="7" y="10" width="3" height="7"></rect><rect x="14" y="6" width="3" height="11"></rect></svg></div>
+      <div class="eco-t">Compare with your team</div>
+      <div class="eco-d">Map your whole founding team on one board and see where you reinforce or collide.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BIG CTA ───────────────────────────────────────────────────── -->
+<section class="cta-section fade-up">
+  <div class="cta-big">DNA</div>
+  <div class="eyebrow" style="margin-bottom:1rem">Ready to find out?</div>
+  <h2 class="section-title">Discover your<br><em style="font-style:italic;color:var(--gold)">Entrepreneur DNA</em></h2>
+  <p style="font-size:16px;color:var(--muted);margin:1.5rem auto 2.5rem;max-width:440px;line-height:1.8">Join founders who've used their DNA to build better teams, avoid costly blind spots, and find the co-founders who actually complete them.</p>
+  <a href="app.html#quiz" class="btn btn-gold btn-lg">Start the 4-Minute Test →</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">ENTREPRENEUR <span>DNA</span></div>
+  <div class="footer-copy">© 2025 Entrepreneur DNA. All rights reserved.</div>
+  <div class="footer-links">
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+    <a href="app.html#quiz">Take the Test</a>
+  </div>
+</footer>
+
+<script>
+// ── ARCHETYPE DATA (compact) ──────────────────────────────
+const ARCHETYPES = [
+  { code:'VATR', name:'The Empire Architect',         sub:'Architect of timeless business empires',        person:'Jeff Bezos',        gender:'M', accent:'#1A7A6A' },
+  { code:'VATK', name:'The Ecosystem Architect',       sub:'Builder of collaborative business networks',    person:'Satya Nadella',     gender:'M', accent:'#1A7A6A' },
+  { code:'VAIR', name:'The Charismatic Commander',     sub:'The leader who moves markets',                 person:'Steve Jobs',        gender:'M', accent:'#1A7A6A' },
+  { code:'VAIK', name:'The Culture Catalyst',          sub:'The catalyst who ignites communities',          person:'Brian Chesky',      gender:'F', accent:'#1A7A6A' },
+  { code:'VSTR', name:'The Game Changer',              sub:'The player who rewrites the rules',            person:'Travis Kalanick',   gender:'M', accent:'#7A5020' },
+  { code:'VSTK', name:'The Platform Maestro',          sub:'Architect of tomorrow\'s platform',            person:'Mark Zuckerberg',   gender:'F', accent:'#7A5020' },
+  { code:'VSIR', name:'The Rockstar Founder',          sub:'The face of an industry revolution',           person:'Elon Musk',         gender:'F', accent:'#7A5020' },
+  { code:'VSIK', name:'The Tribe Chief',               sub:'The mission-driven tribe leader',              person:'Jack Ma',           gender:'F', accent:'#7A5020' },
+  { code:'PATR', name:'The Operational Maestro',       sub:'The keeper of the business machine',           person:'Tim Cook',          gender:'M', accent:'#2A4A6A' },
+  { code:'PATK', name:'The Alliance Architect',        sub:'Master of strategic alliances',                person:'Daniel Ek',         gender:'F', accent:'#2A4A6A' },
+  { code:'PAIR', name:"The Customer's Champion",       sub:'The true champion of customers',               person:'Howard Schultz',    gender:'F', accent:'#2A4A6A' },
+  { code:'PAIK', name:'The Collaboration Orchestrator',sub:'Conductor of harmonious teams',                person:'Jensen Huang',      gender:'F', accent:'#2A4A6A' },
+  { code:'PSTR', name:'The Market Striker',            sub:'Fast and precise market striker',              person:'Sam Walton',        gender:'M', accent:'#1A5A4A' },
+  { code:'PSTK', name:'The Opportunity Broker',        sub:'Builder of smart business models',             person:'Reed Hastings',     gender:'F', accent:'#1A5A4A' },
+  { code:'PSIR', name:'The Grassroots Gladiator',      sub:'The passionate niche fighter',                 person:'Sara Blakely',      gender:'M', accent:'#1A5A4A' },
+  { code:'PSIK', name:'The Rainmaker',                 sub:'Bringer of extraordinary opportunities',       person:'Mark Cuban',        gender:'M', accent:'#1A5A4A' },
+];
+
+// ── FEMALE SVG CHARACTERS ─────────────────────────────────
+function femaleSVG(accent, type) {
+  const configs = {
+    catalyst: { hair:'#1A1A2E', top:accent, arm:'gesture', icon:'✦' },
+    platform: { hair:'#2A1A0A', top:'#4A6080', arm:'code', icon:'⬡' },
+    rockstar: { hair:'#0A0A0A', top:'#8A4A30', arm:'mic', icon:'★' },
+    tribe:    { hair:'#3A2A1A', top:'#5A3A20', arm:'open', icon:'◉' },
+    alliance: { hair:'#1A2A1A', top:'#4A5A40', arm:'doc', icon:'⬟' },
+    champion: { hair:'#2A1A1A', top:'#6A4A40', arm:'shield', icon:'♡' },
+    collab:   { hair:'#1A1A3A', top:'#405070', arm:'baton', icon:'≋' },
+    broker:   { hair:'#2A2A1A', top:'#5A5A30', arm:'scale', icon:'⟷' },
+  };
+  const c = configs[type] || configs.catalyst;
+  const bg = accent;
+  return `<svg viewBox="0 0 300 460" xmlns="http://www.w3.org/2000/svg" width="300" height="460">
+    <rect width="300" height="460" fill="#0A0A0A"/>
+    <!-- Background hexagon -->
+    <polygon points="150,30 270,100 270,310 150,380 30,310 30,100" fill="${bg}" opacity="0.7"/>
+    <polygon points="150,55 245,115 245,295 150,355 55,295 55,115" fill="${bg}" opacity="0.4"/>
+    <!-- Glow -->
+    <ellipse cx="150" cy="200" rx="90" ry="100" fill="${bg}" opacity="0.15"/>
+    <!-- Body/torso -->
+    <path d="M110,240 Q90,280 95,360 L205,360 Q210,280 190,240 Z" fill="${c.top}" opacity="0.95"/>
+    <!-- Collar -->
+    <path d="M130,240 L150,270 L170,240 Z" fill="rgba(255,255,255,0.15)"/>
+    <!-- Neck -->
+    <rect x="140" y="215" width="20" height="30" rx="10" fill="#D4C5B0"/>
+    <!-- Head -->
+    <ellipse cx="150" cy="190" rx="40" ry="46" fill="#D4C5B0"/>
+    <!-- Face shading -->
+    <ellipse cx="150" cy="200" rx="38" ry="40" fill="#C8B8A2"/>
+    <!-- Hair -->
+    <ellipse cx="150" cy="168" rx="46" ry="36" fill="${c.hair}"/>
+    <!-- Long hair left -->
+    <path d="M104,172 Q96,240 102,280 Q110,260 116,245 Q110,215 116,180 Z" fill="${c.hair}"/>
+    <!-- Long hair right -->
+    <path d="M196,172 Q204,240 198,280 Q190,260 184,245 Q190,215 184,180 Z" fill="${c.hair}"/>
+    <!-- Eyes -->
+    <ellipse cx="135" cy="192" rx="6" ry="7" fill="#2A2A2A"/>
+    <ellipse cx="165" cy="192" rx="6" ry="7" fill="#2A2A2A"/>
+    <circle cx="137" cy="191" r="2" fill="white" opacity="0.6"/>
+    <circle cx="167" cy="191" r="2" fill="white" opacity="0.6"/>
+    <!-- Arms -->
+    <path d="M110,255 Q75,290 70,330 Q82,320 95,310 Q100,285 115,268 Z" fill="${c.top}" opacity="0.9"/>
+    <path d="M190,255 Q225,290 230,330 Q218,320 205,310 Q200,285 185,268 Z" fill="${c.top}" opacity="0.9"/>
+    <!-- Hands -->
+    <ellipse cx="72" cy="336" rx="14" ry="12" fill="#D4C5B0"/>
+    <ellipse cx="228" cy="336" rx="14" ry="12" fill="#D4C5B0"/>
+    <!-- Icon/prop -->
+    <text x="150" y="95" text-anchor="middle" font-size="32" fill="rgba(200,169,106,0.8)">${c.icon}</text>
+    <!-- Gold accent strip -->
+    <rect x="0" y="440" width="300" height="20" fill="${bg}" opacity="0.5"/>
+  </svg>`;
+}
+
+// Map female archetypes to SVG types
+const FEMALE_TYPES = {
+  VAIK:'catalyst', VSTK:'platform', VSIR:'rockstar', VSIK:'tribe',
+  PATK:'alliance', PAIR:'champion', PAIK:'collab', PSTK:'broker'
+};
+
+// ── IDENTITY (sub-title shown in caption) ─────────────────
+const IDENTITY = {
+  VATR:'The Strategic Visionary', VATK:'The Master Collaborator', VAIR:'The Inspiring Leader', VAIK:'The Community Builder',
+  VSTR:'The Disruptor', VSTK:'The Scale-Up Master', VSIR:'The Movement Maker', VSIK:'The Mission Leader',
+  PATR:'The Efficiency Engine', PATK:'The Deal Maker', PAIR:'The Market Master', PAIK:'The Team Harmonizer',
+  PSTR:'Always Closing', PSTK:'The Deal-Flow Master', PSIR:'The Niche Dominator', PSIK:'The Opportunity Radar'
+};
+const QUIZ_URL = 'app.html#quiz';
+function goQuiz(){ window.location.href = QUIZ_URL; }
+function glyphOf(n){ return n.replace(/^The /,'').split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase(); }
+
+// ── BUILD COVERFLOW ───────────────────────────────────────
+const cfTrack = document.getElementById('cf-track');
+const cfCards = [];
+let cfCurrent = 0;
+ARCHETYPES.forEach((a, i) => {
+  const card = document.createElement('div');
+  card.className = 'cf-card';
+  card.innerHTML = `
+    <div class="cf-top"><span>${String(i+1).padStart(2,'0')} / 16</span><span>${a.code}</span></div>
+    <div class="cf-glyph">${glyphOf(a.name)}</div>
+    <div class="cf-info">
+      <div class="cf-name">${a.name}</div>
+      <div class="cf-sub">${a.sub}</div>
+      <div class="cf-person">${a.person}</div>
+    </div>`;
+  card.onclick = () => { if (i === cfCurrent) goQuiz(); else cfGo(i); };
+  cfTrack.appendChild(card);
+  cfCards.push(card);
+});
+
+function cfLayout(){
+  const N = cfCards.length;
+  cfCards.forEach((card, i) => {
+    let off = i - cfCurrent;
+    if (off > N/2) off -= N;
+    if (off < -N/2) off += N;
+    const abs = Math.abs(off), sign = Math.sign(off);
+    const tx = off * 150, rot = -sign * 38, tz = -abs * 190, scale = Math.max(0.55, 1 - abs * 0.13);
+    card.style.transform = `translateX(${tx}px) translateZ(${tz}px) rotateY(${rot}deg) scale(${scale})`;
+    card.style.opacity = abs > 3 ? 0 : 1 - abs * 0.16;
+    card.style.zIndex = String(100 - abs);
+    card.style.pointerEvents = abs > 3 ? 'none' : 'auto';
+    card.classList.toggle('is-center', off === 0);
+  });
+  const a = ARCHETYPES[cfCurrent];
+  document.getElementById('cf-cap-name').textContent = a.name;
+  document.getElementById('cf-cap-id').textContent = a.code + ' · ' + (IDENTITY[a.code] || '');
+  document.getElementById('cf-cap-tag').textContent = a.sub;
+}
+function cfGo(i){ cfCurrent = (i + ARCHETYPES.length) % ARCHETYPES.length; cfLayout(); }
+document.querySelector('.cf-prev').onclick = () => { cfGo(cfCurrent - 1); pauseAuto(); };
+document.querySelector('.cf-next').onclick = () => { cfGo(cfCurrent + 1); pauseAuto(); };
+cfLayout();
+
+// Autoplay
+let cfTimer = setInterval(() => cfGo(cfCurrent + 1), 3500);
+let cfResume = null;
+function pauseAuto(){ clearInterval(cfTimer); clearTimeout(cfResume); cfResume = setTimeout(() => { cfTimer = setInterval(() => cfGo(cfCurrent + 1), 3500); }, 6000); }
+const cfStage = document.querySelector('.cf-stage');
+cfStage.addEventListener('mouseenter', () => clearInterval(cfTimer));
+cfStage.addEventListener('mouseleave', () => { cfTimer = setInterval(() => cfGo(cfCurrent + 1), 3500); });
+// Keyboard
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') { cfGo(cfCurrent - 1); pauseAuto(); }
+  else if (e.key === 'ArrowRight') { cfGo(cfCurrent + 1); pauseAuto(); }
+});
+
+// ── BUILD MATRIX ─────────────────────────────────────────
+const matrixGrid = document.getElementById('matrix-grid');
+ARCHETYPES.forEach(a => {
+  const cell = document.createElement('a');
+  cell.className = 'm-cell';
+  cell.href = 'app.html#' + a.code;
+  cell.innerHTML = `<div class="m-cell-code">${a.code}</div><div class="m-cell-name">${a.name.replace('The ','')}</div>`;
+  matrixGrid.appendChild(cell);
+});
+
+// ── HERO CODE ROTATOR ─────────────────────────────────────
+const codes = ARCHETYPES.map(a => a.code);
+let ci = 0;
+setInterval(() => {
+  ci = (ci + 1) % codes.length;
+  const el = document.getElementById('hero-code');
+  el.style.opacity = '0'; el.style.transform = 'scale(0.8)';
+  el.style.transition = 'opacity .3s,transform .3s';
+  setTimeout(() => {
+    el.textContent = codes[ci];
+    el.style.opacity = '1'; el.style.transform = 'scale(1)';
+  }, 320);
+}, 2200);
+
+// ── FAQ ───────────────────────────────────────────────────
+function toggleFaq(el) {
+  const isOpen = el.classList.contains('open');
+  document.querySelectorAll('.faq-q.open').forEach(q => {
+    q.classList.remove('open');
+    q.nextElementSibling.classList.remove('open');
+  });
+  if (!isOpen) { el.classList.add('open'); el.nextElementSibling.classList.add('open'); }
+}
+
+// ── SCROLL ANIMATIONS ─────────────────────────────────────
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
